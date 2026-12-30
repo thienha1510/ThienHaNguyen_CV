@@ -14,10 +14,11 @@
   </script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="assets/skyline.css">
-  <link rel="stylesheet" href="assets/saigon.css">
-  <link rel="stylesheet" href="assets/essay.css">
+  <link rel="stylesheet" href="assets/saigon.css?v=3">
+  <link rel="stylesheet" href="assets/essay.css?v=3">
+  <script src="assets/essay-cat.js" defer></script>
   <script src="assets/essay.js?v=2" defer></script>
-  <script src="assets/sound.js?v=2" defer></script>
+  <script src="assets/sound.js?v=3" defer></script>
 </head>
 <body class="portfolio essay">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -73,6 +74,11 @@
         <div class="art">
           <img src="assets/essay-cat.webp?v=2" width="1254" height="1254" fetchpriority="high"
             alt="A little mechanical cat with a pencil behind one ear and a pink eraser on its tail imagines a floating island above an A4 sheet with sketches of a game level and a rocket in Ho Chi Minh City.">
+          <canvas width="627" height="627" aria-hidden="true" hidden></canvas>
+          <button class="pet" type="button" aria-label="Pet the mechanical cat" hidden></button>
+          <button class="motion" type="button" aria-label="Pause animation" hidden>
+            <svg aria-hidden="true"><use href="#pause-fx"/></svg>
+          </button>
           <svg aria-hidden="true"><use href="#spark"/></svg>
           <svg aria-hidden="true"><use href="#spark"/></svg>
           <svg aria-hidden="true"><use href="#spark"/></svg>

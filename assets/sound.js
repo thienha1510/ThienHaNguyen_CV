@@ -6,12 +6,25 @@
   const volume = $('volume'), root = document.documentElement;
   const song = new Audio();
   song.loop = true;
-  song.preload = 'none';
+  song.preload = 'metadata';
   const tick = new Audio('assets/switch.wav');
   const set = (node, on) => node.setAttribute('aria-pressed', String(on));
   const save = (key, value) => {
     try { localStorage.setItem('portfolio-' + key, value); } catch {}
   };
+  const hint = document.createElement('span');
+  hint.className = 'music-hint';
+  hint.hidden = true;
+  hint.setAttribute('role', 'status');
+  mixer.after(hint);
+  let hinted = false;
+  function waitForGesture() {
+    if (hinted || !requested || document.hidden || !panel.hidden) return;
+    hinted = true;
+    hint.hidden = false;
+    setTimeout(() => { hint.hidden = true; }, 6000);
+  }
+
   let effects = true, requested = true, failed = false, gain;
   try {
     requested = localStorage.getItem('portfolio-music') !== 'off';
@@ -21,6 +34,7 @@
 
   function labels() {
     const vi = root.lang === 'vi';
+    hint.textContent = vi ? 'Chạm vào trang để nghe nhạc' : 'Tap anywhere for music';
     mixer.title = vi ? 'Nhạc nền và âm thanh khi bấm' : 'Music and button sounds';
     mixer.setAttribute('aria-label', mixer.title);
     $('audio-status').textContent = failed
@@ -31,6 +45,7 @@
 
   function menu(open) {
     mixer.setAttribute('aria-expanded', String(open));
+    if (open) hint.hidden = true;
     panel.hidden = !open;
   }
   mixer.addEventListener('click', () => menu(panel.hidden));
@@ -68,14 +83,16 @@
     panel.querySelector('output').value = volume.value + '%';
     volume.setAttribute('aria-valuetext', volume.value + '%');
   }
-  volume.addEventListener('input', level);
+  volume.addEventListener('input', () => { level(); display(); });
   volume.addEventListener('change', () => save('volume', volume.value));
   level();
 
   function display() {
     set(music, requested);
     music.querySelector('use').setAttribute('href', requested ? '#pause-fx' : '#play');
-    mixer.classList.toggle('playing', requested && !song.paused);
+    const audible = requested && !song.paused && !song.muted && volume.valueAsNumber > 0 && (!gain || gain.context.state === 'running');
+    mixer.classList.toggle('playing', audible);
+    if (audible || !requested) hint.hidden = true;
     labels();
   }
   function play() {
@@ -88,15 +105,22 @@
           const node = context.createGain();
           context.createMediaElementSource(song).connect(node).connect(context.destination);
           gain = node;
+          context.addEventListener('statechange', display);
           level();
         } catch {}
       }
     }
     if (gain?.context.state === 'suspended') gain.context.resume().catch(() => {});
-    song.play().catch(error => {
+    song.play().then(() => {
+      display();
+      if (gain?.context.state === 'suspended') waitForGesture();
+    }).catch(error => {
       if (!requested || document.hidden || error.name === 'AbortError') return;
       // Autoplay may require a gesture. Keep music enabled until the visitor opts out.
-      if (error.name === 'NotAllowedError') return;
+      if (error.name === 'NotAllowedError') {
+        if (song.paused && volume.valueAsNumber > 0) waitForGesture();
+        return;
+      }
       requested = false;
       failed = true;
       display();
@@ -117,15 +141,18 @@
     if (!requested || document.hidden || !event.isTrusted || music.contains(event.target)) return;
     if (song.paused || gain?.context.state === 'suspended') play();
   }
-  document.addEventListener('click', startOnInteraction, true);
-  document.addEventListener('touchend', startOnInteraction, { capture: true, passive: true });
-  document.addEventListener('keydown', startOnInteraction, true);
+  // Mouse activation occurs on press. Touch and pen activation may come on release.
+  for (const name of ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click']) {
+    window.addEventListener(name, startOnInteraction, { capture: true, passive: true });
+  }
   song.addEventListener('playing', display);
   song.addEventListener('pause', display);
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('pagehide', () => song.pause());
   window.addEventListener('pageshow', event => {
-    if (event.persisted) sync();
+    if (!event.persisted) return;
+    try { requested = localStorage.getItem('portfolio-music') !== 'off'; } catch {}
+    sync();
   });
   sync();
 })();

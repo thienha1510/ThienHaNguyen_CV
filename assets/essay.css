@@ -55,9 +55,9 @@ body.essay main.wrap { background: none; min-height: calc(100svh - var(--header)
   box-shadow: 0 22px 80px #20227736, 0 0 40px #5aa6fb0c;
 }
 .art img { width: 100%; height: auto; border-radius: 20px }
-.art svg { position: absolute; top: 6%; left: 65%; color: #fafbff; filter: drop-shadow(0 0 6px currentColor); width: 4%; height: 4%; transform: translate(-50%,-50%); pointer-events: none }
-.art svg:nth-of-type(2) { top: 38.9%; left: 22.3%; color: #ffed91; animation-delay: -1.4s }
-.art svg:nth-of-type(3) { top: 5%; left: 80.3%; width: 2.4%; color: #b7faff; animation-delay: -.65s }
+.art > svg { position: absolute; top: 6%; left: 65%; color: #fafbff; filter: drop-shadow(0 0 6px currentColor); width: 4%; height: 4%; transform: translate(-50%,-50%); pointer-events: none }
+.art > svg:nth-of-type(2) { top: 38.9%; left: 22.3%; color: #ffed91; animation-delay: -1.4s }
+.art > svg:nth-of-type(3) { top: 5%; left: 80.3%; width: 2.4%; color: #b7faff; animation-delay: -.65s }
 .essay figcaption { display: flex; align-items: flex-start; gap: 13px; margin: 22px 5px 0; color: var(--muted); font-size: clamp(14px,1.08vw,16px); line-height: 1.65; text-wrap: pretty }
 .essay figcaption svg { color: var(--ice); margin-top: 2px; width: 22px; height: 22px }
 @media(max-width: 1100px) {
@@ -93,7 +93,23 @@ body.essay main.wrap { background: none; min-height: calc(100svh - var(--header)
   .intro, .answer, .essay figure { animation: arrive .55s ease-out backwards }
   .essay figure { animation-delay: .08s }
   .answer { animation-delay: .14s }
-  .art svg { animation: shine 3.8s ease-in-out infinite }
+  .art > svg { animation: shine 3.8s ease-in-out infinite }
   @keyframes arrive { from { opacity: 0; transform: translateY(12px) } }
   @keyframes shine { 0%,65%,100% { opacity:.18; scale:.5 } 82% { opacity:.95; scale:1.12 } }
 }
+
+.art canvas, .art .pet {
+  position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px);
+  border-radius: 20px; image-rendering: pixelated;
+}
+.art canvas, .art > svg { pointer-events: none }
+.art .pet { cursor: pointer; touch-action: manipulation }
+.art .motion {
+  position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 50%; color: white;
+  background: #0b1230bc; border: 1px solid #deeaff80;
+}
+.art .motion[hidden] { display: none }
+.art .motion:hover { background: #17235d; color: #74ecff }
+.art .motion svg { width: 14px; height: 14px }
+.art.still > svg { animation: none; opacity: .35 }
