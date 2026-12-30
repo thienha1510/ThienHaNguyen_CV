@@ -34,7 +34,7 @@ jobs:
         run: |
           node --check script.js
           node --check game/player.js
-          grep -Fq 'class="button cv-link" href="https://drive.google.com/drive/folders/' index.html
+          grep -Fq 'class="button cv-link" href="https://drive.google.com/file/d/' index.html
           if grep -Eiq '<a[[:space:]][^>]*(download|[.]pdf)' index.html; then
             echo 'The CV must open in Google Drive.'
             exit 1

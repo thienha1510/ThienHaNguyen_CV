@@ -1,6 +1,6 @@
 # Nguyễn Thiên Hà · Game Developer
 
-[View CV on Google Drive · Xem CV trên Google Drive](https://drive.google.com/drive/folders/1Yz25o-ODInERMSGRxPlKg0c3wMVsDZwa?usp=sharing)
+[View CV on Google Drive · Xem CV trên Google Drive](https://drive.google.com/file/d/1DGx331fzuHnc-qNt2gvyKtQjcw5ff1Pw/view?usp=sharing)
 
 ## Chạy CV và chơi game
 
@@ -57,7 +57,7 @@ Ba thư mục con trong `game` chứa nguyên bản xuất web. Khi cập nhật
 - Trong [index.html](index.html) và [game/play.html](game/play.html), sửa nội dung tiếng Anh giữa các thẻ và bản dịch tiếng Việt trong thuộc tính `data-vi`.
 - Cửa sổ xem trước đọc dữ liệu từ thẻ game tương ứng trong [index.html](index.html). Khi sửa trạng thái, vai trò hoặc mức hỗ trợ AI, cập nhật nội dung tiếng Anh và thuộc tính `data-vi` ở các phần tử `.in-progress`, `.maker span` và `.ai span`.
 - Ảnh xem trước được lấy từ các bản kiểm thử game và lưu trong `assets/games` theo mẫu `tên-game-1.webp` đến `tên-game-3.webp`. Cập nhật phần mô tả ảnh của từng game trong `scenes` ở [script.js](script.js).
-- Ảnh đại diện nằm ở [assets/portrait.jpg](assets/portrait.jpg). Nút **View CV** / **Xem CV** mở thư mục Google Drive trong tab mới. Để đổi thư mục, cập nhật thuộc tính `href` của `.cv-link` trong [index.html](index.html) và kiểm tra quyền xem khi chưa đăng nhập.
+- Ảnh đại diện nằm ở [assets/portrait.jpg](assets/portrait.jpg). Nút **View CV** / **Xem CV** mở trực tiếp tệp CV trên Google Drive trong tab mới. Khi thay tệp CV, cập nhật thuộc tính `href` của `.cv-link` trong [index.html](index.html) và kiểm tra quyền xem khi chưa đăng nhập.
 - Chỉnh màu, khoảng cách và cách hiển thị trên điện thoại trong [style.css](style.css) và [assets/console.css](assets/console.css). Tệp thứ hai định dạng máy chơi game và thẻ dự án. Các nút, menu, bộ chọn ngôn ngữ và hiệu ứng được xử lý trong [script.js](script.js).
 - Các phần từ dự án đến liên hệ dùng [assets/orbit.css](assets/orbit.css) và [assets/orbit.js](assets/orbit.js). Hành tinh, phi thuyền, vật phẩm và huy hiệu là tệp SVG cục bộ trong thư mục assets.
 - Để triển khai, đưa `index.html`, `style.css`, `script.js` và hai thư mục `assets`, `game` lên máy chủ tĩnh. Giữ nguyên chữ hoa, chữ thường và cấu trúc đường dẫn. Không cần triển khai Python, tệp CMD hay tệp ZIP. GitHub Pages không cần bản PDF cục bộ.
