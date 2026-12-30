@@ -31,7 +31,7 @@ function setLanguage(lang) {
   root.lang = vi ? 'vi' : 'en';
   translations.forEach(item => { item.node.textContent = item[root.lang]; });
   languages.forEach(button => button.setAttribute('aria-pressed', button.dataset.lang === root.lang));
-  art.alt = vi ? 'Mèo máy nhỏ có bút chì sau tai và gôm hồng ở chót đuôi, đang hình dung một hòn đảo lơ lửng trên sổ phác thảo giữa TP.HCM.' : altEn;
+  art.alt = vi ? 'Mèo máy nhỏ có bút chì sau tai và gôm hồng ở chót đuôi, đang hình dung một hòn đảo lơ lửng trên tờ giấy A4 vẽ một màn chơi và tên lửa giữa TP.HCM.' : altEn;
   back.setAttribute('aria-label', vi ? 'Quay về hồ sơ' : 'Back to portfolio');
   back.href = document.querySelector('.brand').href = vi ? 'index.html?lang=vi' : 'index.html';
   updateTheme();
