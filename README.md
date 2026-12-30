@@ -14,7 +14,7 @@ Trang chính mặc định dùng tiếng Anh và tên **Thien Ha Nguyen**. Giao 
 
 Lần đầu truy cập, trang CV hiển thị cảnh đêm. Nút mặt trời và mặt trăng trên thanh điều hướng chuyển giữa cảnh ngày và đêm. Trình duyệt ghi nhớ lựa chọn này khi cho phép lưu dữ liệu. Màu sắc bên trong game không thay đổi.
 
-Chọn **Sound / Âm thanh** hoặc biểu tượng sóng âm trên điện thoại để mở bảng điều khiển. Bấm **▶ Saigon Afterglow** để nghe nhạc. Bấm lần nữa để tạm dừng. Nhạc mặc định tắt và chỉ tải khi bạn bấm phát. Trang tạm dừng nhạc khi chuyển sang tab khác. Bạn có thể chỉnh âm lượng nhạc và tắt riêng tiếng bấm nút. Trình duyệt ghi nhớ hai cài đặt này khi có thể. Âm thanh trong từng game do game quản lý.
+Trang CV và Essay Section bật mặc định nhạc nền **Saigon Afterglow** ở mức 35% và tiếng bấm nút. Nếu trình duyệt chặn tự phát, nhạc sẽ bắt đầu khi bạn bấm, chạm hoặc nhấn phím. Chọn **Sound / Âm thanh** để bật tắt nhạc, chỉnh âm lượng hoặc tắt riêng tiếng bấm. Trình duyệt ghi nhớ các lựa chọn này khi có thể. Nhạc tạm dừng khi chuyển sang tab khác. Từng game quản lý âm thanh riêng.
 
 Máy chơi game ở đầu trang dùng để duyệt nhanh ba dự án. Bấm **A**, **START**, màn hình hoặc **Select game** để bắt đầu chọn. Chọn một trong ba ảnh bìa bên dưới, vuốt ngang màn hình máy hoặc dùng phím điều hướng trên máy để đổi game. Chọn lại ảnh bìa đang sáng để xem ảnh gameplay. Khi đã chọn, bấm **A** hoặc màn hình để xem ảnh, **Play now** để chơi trực tiếp, **B** để quay lại hình nền. Khi đang đặt tiêu điểm trong máy, bạn cũng có thể dùng phím trái, phải hoặc Home. Máy dùng lại các ảnh bìa của dự án.
 

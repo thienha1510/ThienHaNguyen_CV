@@ -12,8 +12,9 @@
   const save = (key, value) => {
     try { localStorage.setItem('portfolio-' + key, value); } catch {}
   };
-  let effects = true, requested = false, failed = false, gain;
+  let effects = true, requested = true, failed = false, gain;
   try {
+    requested = localStorage.getItem('portfolio-music') !== 'off';
     effects = localStorage.getItem('portfolio-clicks') !== 'off';
     volume.value = localStorage.getItem('portfolio-volume') ?? '35';
   } catch {}
@@ -91,9 +92,11 @@
         } catch {}
       }
     }
-    gain?.context.resume().catch(() => {});
+    if (gain?.context.state === 'suspended') gain.context.resume().catch(() => {});
     song.play().catch(error => {
       if (!requested || document.hidden || error.name === 'AbortError') return;
+      // Autoplay may require a gesture. Keep music enabled until the visitor opts out.
+      if (error.name === 'NotAllowedError') return;
       requested = false;
       failed = true;
       display();
@@ -106,15 +109,24 @@
   }
   music.addEventListener('click', () => {
     requested = !requested;
+    save('music', requested ? 'on' : 'off');
     failed = false;
     sync();
   });
+  function startOnInteraction(event) {
+    if (!requested || document.hidden || !event.isTrusted || music.contains(event.target)) return;
+    if (song.paused || gain?.context.state === 'suspended') play();
+  }
+  document.addEventListener('click', startOnInteraction, true);
+  document.addEventListener('touchend', startOnInteraction, { capture: true, passive: true });
+  document.addEventListener('keydown', startOnInteraction, true);
   song.addEventListener('playing', display);
-  song.addEventListener('pause', () => {
-    if (!document.hidden && song.paused) requested = false;
-    display();
-  });
+  song.addEventListener('pause', display);
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('pagehide', () => song.pause());
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) sync();
+  });
+  sync();
 })();
 

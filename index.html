@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="assets/skyline.css">
   <link rel="stylesheet" href="assets/saigon.css">
   <link rel="stylesheet" href="assets/sections.css">
-  <script src="assets/sound.js" defer></script>
+  <script src="assets/sound.js?v=2" defer></script>
   <script src="script.js" defer></script>
   <script src="assets/orbit.js" defer></script>
 </head>
@@ -76,8 +76,8 @@
             <span data-vi="Âm thanh">Sound</span>
           </button>
           <div id="mix" hidden>
-            <button id="music" type="button" aria-pressed="false" aria-labelledby="music-label track">
-              <span class="album" aria-hidden="true"><svg><use href="#play"/></svg></span>
+            <button id="music" type="button" aria-pressed="true" aria-labelledby="music-label track">
+              <span class="album" aria-hidden="true"><svg><use href="#pause-fx"/></svg></span>
               <span><small id="music-label" data-vi="Nhạc nền">Background music</small><strong id="track">Saigon Afterglow</strong></span>
             </button>
             <label class="level"><span data-vi="Âm lượng">Volume</span><input id="volume" type="range" min="0" max="100" value="35"><output for="volume" aria-hidden="true">35%</output></label>
