@@ -11,8 +11,13 @@
   if (!ctx) return;
   const {sin, cos, PI, atan2, hypot} = Math;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches, visible = false, ready = false, raf = 0;
-  let time = 0, last = null, greeted = -10;
+  let paused = false, visible = !('IntersectionObserver' in window), ready = false, raf = 0;
+  let time = 0, last = null, greeted = -Infinity;
+  let nextGreeting = .6;
+  function greet() {
+    greeted = time;
+    nextGreeting = time + 12;
+  }
   const ink = '#0e0a25';
   const clamp = x => Math.min(1, Math.max(0, x));
   const ease = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
@@ -84,8 +89,9 @@
     ctx.clip(new Path2D('M948 820 Q955 875 916 920 H1254 V388 H880 V729Z'));
     let [x,y] = rest[0];
     const wave = t * 2.22 + .32 * sin(t * 1.2);
-    const swing = i => (.085 + .032*i) * sin(wave - .42*i)
-      + joy * .15 * sin(t*8 - .51*i);
+    const swing = i => reduced.matches
+      ? .04 * sin(t - .42*i)
+      : (.085 + .032*i) * sin(wave - .42*i) + joy * .15 * sin(t*8 - .51*i);
     const links = joints.map(({angle, length}, i) => {
       const a = angle + swing(i);
       const link = {x, y, a, length};
@@ -131,59 +137,93 @@
     ctx.restore();
   }
 
-  function eye(x, y, blink, happy, look) {
+  // Each lit cell is a pixel on the tilted LED visor. Build the paths once.
+  function bitmap(...rows) {
+    const glyph = new Path2D();
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] === '#') glyph.rect(x-row.length/2, y-rows.length/2, .92, .92);
+      }
+    });
+    return glyph;
+  }
+  const led = {
+    open: bitmap(
+      '..###..', '.#####.', '#######', '#######', '#######',
+      '#######', '#######', '#######', '.#####.', '..###..'
+    ),
+    heart: bitmap(
+      '.###.###.', '#########', '#########', '#########',
+      '.#######.', '..#####..', '...###...', '....#....'
+    ),
+    happy: bitmap(
+      '...###...', '..#####..', '.###.###.', '###...###', '##.....##'
+    ),
+    round: bitmap(
+      '..####..', '.######.', '##....##', '##....##', '##....##',
+      '##....##', '##....##', '.######.', '..####..'
+    ),
+    shut: bitmap('########', '########'),
+    smile: bitmap(
+      '##.......##', '.##.....##.', '..#######..', '...#####...'
+    ),
+    cat: bitmap(
+      '#....#....#', '##..###..##', '.####.####.', '..##...##..'
+    )
+  };
+
+  function visor(x, y, shape, scale, offset, mouth = false) {
     ctx.save();
-    ctx.translate(x,y);
-    ctx.rotate(-.29);
-    const base = ctx.createRadialGradient(0,0,46,0,0,63);
+    ctx.translate(x, y);
+    ctx.rotate(-.27);
+    if (mouth) ctx.scale(1, .55);
+    const base = ctx.createRadialGradient(0,0,45,0,0,61);
     base.addColorStop(0,'#1d2048');
     base.addColorStop(1,'#1d204800');
-    oval(0,0,64,64,base);
-    glow(0,0,60,'#00c8ff47');
-    const open = 1 - Math.max(blink, happy);
-    if (open > .1) {
-      // The visor sweeps closed over the pupils instead of shrinking the face.
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(-34,-42*open,68,84*open);
-      ctx.clip();
-      oval(0,0,28,42,'#35f6ff');
-      oval(11 + look, -9,12,23,'#075173');
-      oval(16 + look,-21,8,9,'#c9ffff');
-      ctx.restore();
-    }
-    if (open < .55) {
-      ctx.globalAlpha = 1 - open;
-      path('M-24 5 Q0 ' + (10 - 50*happy) + ' 24 5', null, '#83fcff',10);
-    }
+    oval(0,0,62,62,base);
+    if (mouth) ctx.scale(1, 1/.55);
+    ctx.translate(offset, 0);
+    const pink = shape === led.heart;
+    glow(0,0,mouth ? 41 : 60, pink ? '#ff498cb0' : '#00dfff70');
+    ctx.scale(scale, scale);
+    ctx.fillStyle = pink ? '#ff82bc' : '#6afaff';
+    ctx.fill(shape);
     ctx.restore();
   }
 
   function face(t, joy, age) {
     const cycle = t % 12;
-    const blink = Math.max(...[1.35,4.9,5.2,9.6].map(at=>pulse(cycle-at,.22,.085)));
-    const grin = Math.max(joy, pulse(cycle-7.2,1.12,.16));
-    const look = -18 * pulse(cycle - 2.1,2.65,.38);
-    eye(638,494,blink,grin,look);
-    eye(790,452,blink,grin,look);
-    if (grin > 0) {
+    const blink = [.25, 4.8, 5.14, 9.6].some(at => cycle >= at && cycle < at+.15);
+    const love = age < 1.55;
+    const happy = cycle < .6 || (cycle >= 7.2 && cycle < 8.7);
+    const curious = cycle >= 5.3 && cycle < 6.6;
+    const resting = cycle >= 10.5 && cycle < 11.45;
+    const look = -11 * pulse(cycle-2.35,2.4,.35);
+    let eyes = led.open;
+    if (love) eyes = led.heart;
+    else if (blink || resting) eyes = led.shut;
+    else if (happy) eyes = led.happy;
+    else if (curious) eyes = led.round;
+    const wink = !love && cycle >= 8.7 && cycle < 9.2;
+    visor(638,494,eyes,8,look);
+    visor(790,452,wink ? led.shut : eyes,8,look);
+    const mouth = curious && !love ? led.shut : (love || happy || resting ? led.smile : led.cat);
+    visor(732,514,mouth,6,0,true);
+    if (love || happy) {
       ctx.save();
-      ctx.globalAlpha = grin;
-      ctx.translate(732,514);
-      ctx.rotate(-.26);
-      glow(-104,29,31,'#ff72d3bd');
-      glow(80,27,29,'#ff72d3bd');
-      path('M-23 7 Q0 -6 23 7 Q0 56 -23 7Z','#581e5a','#7afbff',4);
-      path('M-12 21 Q0 9 12 21 Q0 37 -12 21Z','#ff90bd');
+      ctx.globalAlpha = love ? joy : .65;
+      glow(642,566,30,'#ff72d3cc');
+      glow(815,517,30,'#ff72d3cc');
       ctx.restore();
     }
+
     if (age < 1.8) {
       for (let i=0;i<3;i++) {
         const u = (age-i*.2)/1.35;
         if (u <= 0 || u >= 1) continue;
         ctx.save();
         ctx.globalAlpha = pulse(u,1,.18);
-        ctx.translate(504+i*58+12*sin(5*u+i),270-140*u);
+        ctx.translate(504+i*58+12*sin(5*u+i),270-(reduced.matches ? 25 : 140)*u);
         const scale = 2.9+sin(i+1);
         ctx.scale(scale,scale);
         path('M0 6 L-6 0 V-4 H-4 V-6 H-1 V-4 H1 V-6 H4 V-4 H6 V0Z','#ff719f','#fff3ef',.8);
@@ -252,11 +292,13 @@
     ctx.clearRect(0,0,1254,1254);
     ctx.lineCap='round';
     ctx.lineJoin='round';
+    // Use visible animation time so the greeting never runs offscreen.
+    if (time >= nextGreeting) greet();
     const age = time-greeted;
     const joy = pulse(age,1.55,.14);
     tail(time,joy);
     face(time,joy,age);
-    hologram(time,joy);
+    hologram(reduced.matches ? time*.25 : time,joy);
   }
 
   function labels() {
@@ -277,12 +319,16 @@
     labels();
     if (ready && !paused && visible && !document.hidden) raf = requestAnimationFrame(draw);
   }
-  pet.addEventListener('click',()=>{ greeted = time; });
+  pet.addEventListener('click', greet);
   toggle.addEventListener('click',()=>{ paused = !paused; sync(); });
-  reduced.addEventListener('change',()=>{ paused=reduced.matches; sync(); });
   new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   document.addEventListener('visibilitychange',sync);
-  new IntersectionObserver(([entry])=>{visible = entry.isIntersecting; sync();}).observe(frame);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(frame);
+  }
   function init() {
     if(!image.naturalWidth) return;
     prepareBackdrop();
