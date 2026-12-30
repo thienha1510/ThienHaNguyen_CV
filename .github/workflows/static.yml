@@ -34,7 +34,11 @@ jobs:
         run: |
           node --check script.js
           node --check game/player.js
-          grep -Fq 'https://drive.google.com/drive/folders/' index.html
+          grep -Fq 'class="button cv-link" href="https://drive.google.com/drive/folders/' index.html
+          if grep -Eiq '<a[[:space:]][^>]*(download|[.]pdf)' index.html; then
+            echo 'The CV must open in Google Drive.'
+            exit 1
+          fi
           test -s style.css
           test -s game/play.html
           for game in tomorrow-is-something last-stand the-dead-keep-coming; do

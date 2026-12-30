@@ -9,3 +9,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Keep the local CV offline. The website opens Google Drive.
+/assets/NguyenThienHa_GameDeveloper.pdf

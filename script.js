@@ -5,6 +5,8 @@ const all = selector => [...document.querySelectorAll(selector)];
 const about = find('#about');
 const gallery = find('#gallery');
 const menu = find('#nav');
+const cvLink = find('.cv-link');
+const cvTitleEn = cvLink.title;
 const hamburger = find('#hamburger');
 const translations = all('[data-vi]').map(node => ({ node, en: node.textContent, vi: node.dataset.vi }));
 let lang = 'en';
@@ -192,8 +194,7 @@ function setLanguage(next) {
     ? 'Nguyễn Thiên Hà, lập trình viên game tại VNGGames. Chơi thử game trên web và xem các dự án Unity, Cocos, game di động và mini game TikTok của mình.'
     : 'Thien Ha Nguyen, Game Developer at VNGGames. Play my browser games and explore my work with Unity, Cocos, mobile games and TikTok mini games.';
   all('[data-lang]').forEach(button => button.setAttribute('aria-pressed', button.dataset.lang === lang));
-  const cvLink = find('.cv-link');
-  cvLink.title = lang === 'vi' ? 'Xem CV trên Google Drive (mở tab mới)' : 'View CV on Google Drive (opens in a new tab)';
+  cvLink.title = lang === 'vi' ? cvLink.dataset.titleVi : cvTitleEn;
   cvLink.setAttribute('aria-label', cvLink.title);
   all('dialog form button').forEach(button => button.setAttribute('aria-label', lang === 'en' ? 'Close' : 'Đóng'));
   find('#prev').setAttribute('aria-label', lang === 'en' ? 'Previous screenshot' : 'Ảnh trước');

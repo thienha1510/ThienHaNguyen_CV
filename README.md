@@ -1,5 +1,7 @@
 # Nguyễn Thiên Hà · Game Developer
 
+[View CV on Google Drive · Xem CV trên Google Drive](https://drive.google.com/drive/folders/1Yz25o-ODInERMSGRxPlKg0c3wMVsDZwa?usp=sharing)
+
 ## Chạy CV và chơi game
 
 Trên Windows có Python 3, nhấp đúp [Mo-Portfolio.cmd](Mo-Portfolio.cmd). Trình duyệt sẽ mở [portfolio trên máy này](http://127.0.0.1:8743/#projects). Giữ cửa sổ máy chủ mở trong khi chơi. Nhấn Ctrl+C trong cửa sổ đó để dừng. Có thể chạy lệnh `python serve.py` từ thư mục Web.
@@ -8,7 +10,7 @@ Mở trực tiếp [index.html](index.html) vẫn xem được CV. Ba game cần
 
 ## Ngôn ngữ và giao diện
 
-Trang chính mặc định dùng tiếng Anh và tên **Thien Ha Nguyen**. Giao diện tiếng Việt dùng tên **Nguyễn Thiên Hà**. Tệp CV PDF được giữ nguyên. Chọn **VI** trên thanh điều hướng để chuyển sang tiếng Việt. Có thể chia sẻ riêng [bản tiếng Việt trên máy này](http://127.0.0.1:8743/?lang=vi) bằng cách thêm `?lang=vi` vào địa chỉ trang chủ. Lựa chọn này áp dụng cho giao diện CV, thanh điều khiển trang chơi và liên kết quay lại CV. Ngôn ngữ bên trong từng game do game quản lý.
+Trang chính mặc định dùng tiếng Anh và tên **Thien Ha Nguyen**. Giao diện tiếng Việt dùng tên **Nguyễn Thiên Hà**. Chọn **VI** trên thanh điều hướng để chuyển sang tiếng Việt. Có thể chia sẻ riêng [bản tiếng Việt trên máy này](http://127.0.0.1:8743/?lang=vi) bằng cách thêm `?lang=vi` vào địa chỉ trang chủ. Lựa chọn này áp dụng cho giao diện CV, thanh điều khiển trang chơi và liên kết quay lại CV. Ngôn ngữ bên trong từng game do game quản lý.
 
 Lần đầu truy cập, trang CV hiển thị cảnh đêm. Nút mặt trời và mặt trăng trên thanh điều hướng chuyển giữa cảnh ngày và đêm. Trình duyệt ghi nhớ lựa chọn này khi cho phép lưu dữ liệu. Màu sắc bên trong game không thay đổi.
 
@@ -66,7 +68,7 @@ Ba thư mục con trong `game` chứa nguyên bản xuất web. Khi cập nhật
 
 CV gốc cung cấp ảnh chân dung, kinh nghiệm, kỹ năng, học vấn, thông tin liên hệ và các dự án. Ba ảnh bìa đến từ hồ sơ [Goliathus_VN](https://goliathus-vn.itch.io/).
 
-- Mình phát triển [Falling Block Puzzle](https://goliathus-vn.itch.io/falling-block-puzzle) độc lập, với AI hỗ trợ 50% công việc. Website dùng đường dẫn đang hoạt động thay cho đường dẫn cũ trên thienha1510.itch.io. Bản PDF được giữ nguyên.
+- Mình phát triển [Falling Block Puzzle](https://goliathus-vn.itch.io/falling-block-puzzle) độc lập, với AI hỗ trợ 50% công việc. Website dùng đường dẫn đang hoạt động thay cho đường dẫn cũ trên thienha1510.itch.io.
 - Mô tả cơ chế chơi dựa trên nhật ký phát triển của [Don’t Tread on Me](https://goliathus-vn.itch.io/dont-tread-on-me/devlog/1669456/introducing-a-new-game-my-personal-project) và [Pipkin Village](https://goliathus-vn.itch.io/pipkin-village/devlog/1669468/introducing-a-new-game-my-personal-project). Cả hai dự án đều sử dụng AI cho 100% quá trình phát triển theo xác nhận của tác giả.
 - [JellyShowdown](https://drive.google.com/drive/folders/1CsAbnQpKZyKaWiOCKV_QmzGOyHskmfQl?usp=drive_link) là đồ án Unity 3D tại FPT Aptech. [Tomorrow Is Something](https://goliathus-vn.itch.io/tomorrow-is-something) cũng có trên itch.io.
 - Manrope và Pixelify Sans đi kèm giấy phép trong [assets/fonts](assets/fonts).
