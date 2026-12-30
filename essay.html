@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#060c1b">
+  <title data-vi="Nếu tôi là AI · Nguyễn Thiên Hà · Essay Section">If I were an AI · Thien Ha Nguyen · Essay Section</title>
+  <link rel="icon" href="assets/gamepad.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-scene') === 'day') document.documentElement.dataset.scene = 'day';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/skyline.css">
+  <link rel="stylesheet" href="assets/saigon.css">
+  <link rel="stylesheet" href="assets/essay.css">
+  <script src="assets/essay.js" defer></script>
+  <script src="assets/sound.js" defer></script>
+</head>
+<body class="portfolio essay">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+    <symbol id="pause-fx" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.5 4.5l2 2m11 11 2 2m0-15-2 2m-11 11-2 2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21.4 13.9A9.5 9.5 0 0 1 10.1 2.6a9.5 9.5 0 1 0 11.3 11.3Z"/><path d="M18 2v6m-3-3h6"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 1h3v6h3v3h6v3h-6v3h-3v6h-3v-6H7v-3H1v-3h6V7h3z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/gamepad.svg" width="38" height="29" alt="">ThienHa<span>.dev</span></a>
+      <div class="actions">
+        <div class="sound">
+          <button type="button" id="mixer" aria-expanded="false" aria-controls="mix">
+            <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span data-vi="Âm thanh">Sound</span>
+          </button>
+          <div id="mix" hidden>
+            <button id="music" type="button" aria-pressed="false" aria-labelledby="music-label track">
+              <span class="album" aria-hidden="true"><svg><use href="#play"/></svg></span>
+              <span><small id="music-label" data-vi="Nhạc nền">Background music</small><strong id="track">Saigon Afterglow</strong></span>
+            </button>
+            <label class="level"><span data-vi="Âm lượng">Volume</span><input id="volume" type="range" min="0" max="100" value="35"><output for="volume" aria-hidden="true">35%</output></label>
+            <button id="clicks" type="button" aria-pressed="true"><span data-vi="Âm thanh khi bấm">Button clicks</span><i aria-hidden="true"></i></button>
+            <small role="status" id="audio-status"></small>
+          </div>
+        </div>
+        <button id="theme" type="button" aria-label="Switch to day mode"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+        <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+          <button lang="en" data-lang="en" aria-label="English" title="English" aria-pressed="true">EN</button>
+          <button lang="vi" data-lang="vi" aria-label="Tiếng Việt" title="Tiếng Việt" aria-pressed="false">VI</button>
+        </div>
+        <a class="button back" href="index.html" aria-label="Back to portfolio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          <span data-vi="Hồ sơ">Portfolio</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <article aria-labelledby="essay-title">
+      <header class="intro">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#spark"/></svg>Essay Section</div>
+        <h1 id="essay-title"><span data-vi="Nếu tôi là">If I were an</span> <em>AI</em></h1>
+        <div class="byline">
+          <img src="assets/portrait.jpg" width="36" height="36" alt="">
+          <strong data-vi="Nguyễn Thiên Hà">Thien Ha Nguyen</strong>
+          <span data-vi="Lập trình viên game">Game Developer</span>
+        </div>
+      </header>
+      <figure>
+        <div class="art">
+          <img src="assets/essay-cat.webp" width="1254" height="1254" fetchpriority="high"
+            alt="A little mechanical cat with a pencil behind one ear and a pink eraser on its tail imagines a floating island above a sketchbook in Ho Chi Minh City.">
+          <svg aria-hidden="true"><use href="#spark"/></svg>
+          <svg aria-hidden="true"><use href="#spark"/></svg>
+          <svg aria-hidden="true"><use href="#spark"/></svg>
+        </div>
+        <figcaption>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v13H10l-5 4v-4H3zM8 10h8M8 13h5"/></svg>
+          <span data-vi="Nếu bạn là một AI, bạn sẽ trông như thế nào, có tính cách/năng lực ra sao, và muốn xây dựng một thế giới như thế nào? Hãy khiến những tưởng tượng và suy nghĩ của bạn dễ hình dung nhất với chúng tôi.">If you were an AI, what would you look like, what personality and abilities would you have, and what kind of world would you want to build? Help us picture your ideas as vividly as possible.</span>
+        </figcaption>
+      </figure>
+      <div class="answer">
+        <p><span data-vi="Nếu là một AI, tôi sẽ là một ">If I were an AI, I would be a </span><strong data-vi="chú mèo máy nhỏ">little mechanical cat</strong><span data-vi=" với cây bút chì để sau tai và một cục gôm ở chót đuôi."> with a pencil behind one ear and an eraser at the tip of my tail.</span></p>
+        <p data-vi="Chắc tôi vẫn sẽ là một người cầu toàn và hay suy nghĩ nhiều như hiện tại. Tôi thuộc kiểu người thường đọc lại bản thiết kế game (GDD) vài lần, thêm thắt những ý tưởng mới, xác định mục tiêu, cân nhắc những gì cần tối ưu và nghiên cứu thêm trước khi viết prompt đầu tiên.">I would probably still overthink everything. I'm the type of person who reads a GDD a few times, adds new ideas, defines the main goal, thinks about what to optimize, and does more research before writing the first prompt.</p>
+        <p data-vi="Mục tiêu của tôi là giúp mọi người biến những ý tưởng của họ thành hiện thực. Tôi mong muốn xây dựng một thế giới đủ thực tế nhưng vẫn có chỗ cho sự mơ mộng, sáng tạo và cả những sai lầm. Bởi suy cho cùng,">My goal would be to help people turn their ideas into reality. I would love to build a world where people can dream big, think creatively, and make mistakes. After all,</p>
+        <blockquote lang="en">
+          <p>“Sucking at something is the first step towards being sorta good at something”</p>
+          <footer>Jake the Dog, <cite>Adventure Time</cite></footer>
+        </blockquote>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

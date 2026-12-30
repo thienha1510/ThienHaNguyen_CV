@@ -1,0 +1,99 @@
+.essay {
+  --copy: #d2dcf0;
+  --violet: #c5afff;
+  --lilac: #baa1ff;
+  background: radial-gradient(ellipse at 85% 38%, #47328e42, transparent 55%),
+    radial-gradient(ellipse at 3% 20%, #073e692e, transparent 45%),
+    radial-gradient(#99cfff0c .85px, transparent 1px) center / 22px 22px, var(--bg);
+}
+[data-scene=day] .essay {
+  --copy: #323857;
+  --violet: #5a37a0;
+  --lilac: #7543cb;
+  background: radial-gradient(ellipse at 90% 45%, #d7d3ffb8, transparent 54%), var(--bg);
+}
+.essay .wrap { width: min(87%, 1216px) }
+.essay .topbar { margin: 0; backdrop-filter: blur(16px) }
+.essay .bar { gap: 8px }
+.back { padding-inline: 16px; height: 38px; border-color: var(--stroke); background: #70bfff0d; font-size: 14px }
+.back:hover { color: var(--ice); border-color: currentColor }
+body.essay main.wrap { background: none; min-height: calc(100svh - var(--header)); display: grid; align-items: center; padding-block: clamp(36px,5.5vh,82px) }
+.essay main::before { content: none }
+.essay article {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  grid-template-areas: "intro picture" "answer picture";
+  grid-template-rows: auto auto;
+  column-gap: clamp(36px,5.5vw,88px);
+  row-gap: 26px;
+}
+.intro { grid-area: intro; align-self: end }
+.eyebrow { display: flex; gap: 10px; align-items: center; font: 600 17px Pixelify, monospace; letter-spacing: .09em; color: var(--ice); text-transform: uppercase }
+.eyebrow::after { content: ""; width: 78px; height: 1px; background: linear-gradient(90deg, currentColor, transparent) }
+.eyebrow svg { filter: drop-shadow(0 0 6px #73f4ff80) }
+.essay h1 { font-size: clamp(44px,5.2vw,76px); line-height: 1.17; margin: 10px 0 19px; letter-spacing: -.06em }
+.essay h1 em { font-style: normal; background: linear-gradient(120deg, var(--ice),var(--lilac)); background-clip: text; color: transparent }
+.byline { display: flex; align-items: center; font-size: 14px; gap: 12px }
+.byline img { border-radius: 50%; object-fit: cover; border: 1px solid var(--stroke); padding: 2px; background: var(--panel) }
+.byline span { color: var(--muted); display: flex; align-items: center; gap: inherit }
+.byline span::before { content: ""; height: 4px; width: 4px; background: var(--ice); border-radius: 50% }
+.answer { grid-area: answer; align-self: start; font-size: clamp(16px,1.25vw,18px); line-height: 1.74; text-wrap: pretty }
+.answer > p { color: var(--copy) }
+.answer p + p { margin-top: 1em }
+.answer strong { font-weight: 750; color: var(--ice) }
+.essay blockquote {
+  margin: 1.35em 0 0; padding: .85em 1.3em; border-left: 3px solid var(--lilac);
+  background: linear-gradient(95deg, #a78bff1c, transparent); border-radius: 0 12px 12px 0;
+}
+.essay blockquote p { font-size: 1.12em; line-height: 1.5; color: var(--violet); font-weight: 750; letter-spacing: -.018em }
+.essay blockquote footer { display:block; background:none; border:none; padding:0; margin: 9px 0 0; color: var(--muted); font-size: .8em }
+.essay blockquote footer::before { content: "— " }
+.essay figure { margin: 0; grid-area: picture; align-self: center; min-width: 0 }
+.art {
+  position: relative; padding: 5px; border: 1px solid var(--stroke); border-radius: 25px;
+  background: linear-gradient(140deg,#7dddff40,transparent 45%,#d390ff32);
+  box-shadow: 0 22px 80px #20227736, 0 0 40px #5aa6fb0c;
+}
+.art img { width: 100%; height: auto; border-radius: 20px }
+.art svg { position: absolute; top: 6%; left: 65%; color: #fafbff; filter: drop-shadow(0 0 6px currentColor); width: 4%; height: 4%; transform: translate(-50%,-50%); pointer-events: none }
+.art svg:nth-of-type(2) { top: 38.9%; left: 22.3%; color: #ffed91; animation-delay: -1.4s }
+.art svg:nth-of-type(3) { top: 5%; left: 80.3%; width: 2.4%; color: #b7faff; animation-delay: -.65s }
+.essay figcaption { display: flex; align-items: flex-start; gap: 13px; margin: 22px 5px 0; color: var(--muted); font-size: clamp(14px,1.08vw,16px); line-height: 1.65; text-wrap: pretty }
+.essay figcaption svg { color: var(--ice); margin-top: 2px; width: 22px; height: 22px }
+@media(max-width: 1100px) {
+  .essay .wrap { width: 91% }
+  .essay article { grid-template-columns: 1.15fr 1fr; gap: 24px 32px }
+  .answer { line-height: 1.65 }
+}
+@media(max-width: 880px) {
+  .essay main { width: min(89%, 630px); padding-block: 32px 50px }
+  .essay article { grid-template-columns: 100%; grid-template-areas: "intro" "picture" "answer" }
+  .essay h1 { font-size: clamp(36px,9.8vw,60px); margin: 8px 0 14px }
+  .essay figcaption { margin: 17px 0 0; gap: 10px }
+  .answer { line-height: 1.78 }
+  .art { width: min(100%, max(400px, 70svh)); margin-inline: auto }
+}
+@media(max-width: 625px) {
+  .back { width: 34px; height: 34px; padding: 0 }
+  .back span { display:none }
+  .essay .brand { font-size: 16px }
+  .essay .brand img { width: 24px; margin-right: 6px }
+  .byline { gap: 9px; font-size: 13px }
+  .byline img { width: 32px; height: 32px }
+  .eyebrow { font-size: 15px }
+  .essay blockquote { padding-inline: 16px }
+}
+@media(max-width: 390px) {
+  .essay .wrap.bar { width: 95% }
+  .essay .brand img { display: none }
+  .byline { font-size: 12px; gap: 7px }
+  .byline img { width: 26px; height: 26px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .intro, .answer, .essay figure { animation: arrive .55s ease-out backwards }
+  .essay figure { animation-delay: .08s }
+  .answer { animation-delay: .14s }
+  .art svg { animation: shine 3.8s ease-in-out infinite }
+  @keyframes arrive { from { opacity: 0; transform: translateY(12px) } }
+  @keyframes shine { 0%,65%,100% { opacity:.18; scale:.5 } 82% { opacity:.95; scale:1.12 } }
+}
