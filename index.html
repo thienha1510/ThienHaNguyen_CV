@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060c1b">
+  <meta name="description" content="Thien Ha Nguyen, Game Developer at VNGGames. Play my browser games and explore my work with Unity, Cocos, mobile games and TikTok mini games.">
+  <title data-vi="Nguyễn Thiên Hà — Game Developer">Thien Ha Nguyen — Game Developer</title>
+  <link rel="icon" href="assets/gamepad.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/twilight.webp" as="image">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-scene') === 'day') document.documentElement.dataset.scene = 'day';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/console.css">
+  <link rel="stylesheet" href="assets/orbit.css">
+  <link rel="stylesheet" href="assets/skyline.css">
+  <link rel="stylesheet" href="assets/saigon.css">
+  <link rel="stylesheet" href="assets/sections.css">
+  <script src="assets/sound.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="assets/orbit.js" defer></script>
+</head>
+<body class="portfolio">
+  <a class="skip" href="#projects" data-vi="Đến phần dự án">Skip to projects</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="grade-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.5 7 1-5 5 1.2 7-6.3-3.4L5.7 21.5l1.2-7-5-5 7-1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="classroom" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></symbol>
+    <symbol id="clock-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.2"/><path d="M4 21v-1.6a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6V21"/></symbol>
+    <symbol id="controller" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1.3 7c.5 3-2.6 4-4.2 2L15 16H9l-3.1 3c-1.6 2-4.7 1-4.2-2L3 10q1-5 5-5Z"/><path d="M6 10.5h4M8 8.5v4M15 11.8h.2m2.4-2.5h.2" stroke-width="2.2"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6.5 6.5-5 5.5 5 5.5m11-11 5 5.5-5 5.5M14.5 3l-5 18"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm2 8h3v10H5zm1.5-5a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 1 0 6.5 4zm3.7 5v10h3.1v-5.2c0-2.9 3.7-3.1 3.7 0V19h3v-5.9c0-5-4.8-5.2-6.8-2.9V9Z"/></symbol>
+    <symbol id="itch" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3 2h18l3 4v1.4c0 2.5-3.6 3-4.8.9-1.1 2-3.8 2-4.8 0-1 2-3.8 2-4.8 0-1.1 2-3.8 2-4.8 0C3.6 10.4 0 10 0 7.4V6Zm-1.4 9c1 .4 2.4.1 3.2-.7 1.3 1.3 3.4 1.3 4.8 0 1.4 1.3 3.4 1.3 4.8 0 1.4 1.3 3.5 1.3 4.8 0 .9.8 2.2 1.1 3.2.7v9c0 1.2-1.2 2-2.5 2H4.1c-1.3 0-2.5-.8-2.5-2Zm6.1 2c-2.2 0-3.2 6-2.1 6.5.8.4 2.1-1.3 3.2-1.4h6.4c1.1.1 2.4 1.8 3.2 1.4 1.1-.5.1-6.5-2.1-6.5-1 0-1.6.5-2.4.5h-3.8c-.8 0-1.4-.5-2.4-.5Zm4.3 1 2 2h-1.2v1.4h-1.6V16H10z"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3h13v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.4"/><path d="m4 18 4-4 3 3 6-7 4 5"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h3m4 0h11M3 12h3m4 0h11M3 19h3m4 0h11"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M7 3H4a2 2 0 0 0-2 2A18 18 0 0 0 19 22a2 2 0 0 0 2-2v-4l-5-2-3 2a15 15 0 0 1-6-6l2-2z"/></symbol>
+    <symbol id="heart" viewBox="0 0 13 12"><path fill="#451e4a" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z"/><path fill="#ff618a" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V2h1z"/><path fill="#ffe8ec" d="M2 3h1V2h2v1H3v2H2z"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="pause-fx" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="ai-spark" viewBox="0 0 24 24"><path d="M10 3q0 8 8 9-8 1-8 9-1-8-8-9 7-1 8-9zM19 2v6m-3-3h6m-2 11v4m-2-2h4"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.5 4.5l2 2m11 11 2 2m0-15-2 2m-11 11-2 2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21.4 13.9A9.5 9.5 0 0 1 10.1 2.6a9.5 9.5 0 1 0 11.3 11.3Z"/><path d="M18 2v6m-3-3h6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="#intro"><img src="assets/gamepad.svg" width="38" height="29" alt="">ThienHa<span>.dev</span></a>
+      <nav id="nav" aria-label="Menu">
+        <a href="#intro" data-vi="Giới thiệu" aria-current="location">About</a>
+        <a href="#projects" data-vi="Dự án">Projects</a>
+        <a href="#experience" data-vi="Kinh nghiệm">Experience</a>
+        <a href="#skills" data-vi="Kỹ năng">Skills</a>
+        <a href="#education" data-vi="Học vấn">Education</a>
+        <a href="#contact" data-vi="Liên hệ">Contact</a>
+      </nav>
+      <div class="actions">
+        <div class="sound">
+          <button type="button" id="mixer" aria-expanded="false" aria-controls="mix">
+            <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span data-vi="Âm thanh">Sound</span>
+          </button>
+          <div id="mix" hidden>
+            <button id="music" type="button" aria-pressed="false" aria-labelledby="music-label track">
+              <span class="album" aria-hidden="true"><svg><use href="#play"/></svg></span>
+              <span><small id="music-label" data-vi="Nhạc nền">Background music</small><strong id="track">Saigon Afterglow</strong></span>
+            </button>
+            <label class="level"><span data-vi="Âm lượng">Volume</span><input id="volume" type="range" min="0" max="100" value="35"><output for="volume" aria-hidden="true">35%</output></label>
+            <button id="clicks" type="button" aria-pressed="true"><span data-vi="Âm thanh khi bấm">Button clicks</span><i aria-hidden="true"></i></button>
+            <small role="status" id="audio-status"></small>
+          </div>
+        </div>
+        <button id="theme" type="button" aria-label="Switch to day mode"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+        <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+          <button lang="en" data-lang="en" aria-label="English" title="English" aria-pressed="true">EN</button>
+          <button lang="vi" data-lang="vi" aria-label="Tiếng Việt" title="Tiếng Việt" aria-pressed="false">VI</button>
+        </div>
+        <a class="button download" href="assets/NguyenThienHa_GameDeveloper.pdf" download><svg><use href="#download"/></svg><span data-vi="Tải CV">Download CV</span></a>
+        <button id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+  <dialog id="about" aria-labelledby="about-title">
+    <form method="dialog"><button aria-label="Close" id="about-close" autofocus><svg><use href="#close"/></svg></button></form>
+    <div class="profile">
+      <img src="assets/portrait.jpg" width="80" height="80" alt="">
+      <div><h2 id="about-title" data-vi="Nguyễn Thiên Hà">Thien Ha Nguyen</h2><span>Game Developer · VNGGames</span></div>
+    </div>
+        <div class="summary">
+          <p data-vi="Mình là Game Developer tại VNGGames. Mình phát triển game native cho Android, iOS và mini game TikTok bằng Cocos và Unity.">I’m a Game Developer at VNGGames. I build native Android and iOS games and TikTok mini games with Cocos and Unity.</p>
+          <p data-vi="Mình lập trình cơ chế chơi, xử lý logic game, tối ưu hiệu năng và phát hành game trên từng nền tảng. Mình cũng dùng TCSAS để triển khai game Unity và Cocos lên các container trên Tencent Cloud.">I work on gameplay and game logic, optimize performance and publish games on each platform. I also use TCSAS to deploy Unity and Cocos games to Tencent Cloud containers.</p>
+          <p data-vi="Tại VNGGames, mình tự viết phần logic cốt lõi và dùng AI hỗ trợ các công việc khác. Với dự án cá nhân, mình thử nhiều cách sử dụng AI, từ hỗ trợ viết mã đến phát triển toàn bộ game. Mình mong muốn tiếp tục phát triển chuyên môn trong một môi trường làm game chuyên nghiệp và năng động.">At VNGGames, I write the core game logic and use AI to assist with other tasks. In my personal projects, I experiment with different ways of using AI, from coding assistance to building an entire game. I’m looking to keep growing as a game developer in a professional and dynamic environment.</p>
+        </div>
+    <a class="button primary" href="#contact"><svg><use href="#mail"/></svg><span data-vi="Liên hệ">Contact me</span></a>
+  </dialog>
+  <dialog id="gallery" aria-labelledby="gallery-title" aria-describedby="gallery-facts">
+    <div class="gallery-bar">
+      <div class="game-heading">
+        <h2 id="gallery-title"></h2>
+        <div id="gallery-facts" class="game-facts">
+          <span class="stage"><span></span></span>
+          <span class="maker"><svg aria-hidden="true"><use href="#user"/></svg><span></span></span>
+          <span class="ai"><svg aria-hidden="true"><use href="#ai-spark"/></svg><span></span></span>
+        </div>
+      </div>
+      <form method="dialog"><button class="icon-btn" id="gallery-close" aria-label="Close" autofocus><svg><use href="#close"/></svg></button></form>
+    </div>
+    <div class="gallery-image"><img id="shot" alt=""><div class="slide-track" aria-hidden="true"></div></div>
+    <div class="gallery-caption"><span id="count"></span><span id="caption" aria-live="polite"></span></div>
+    <div class="gallery-bar">
+      <div class="slide-controls">
+        <button class="icon-btn" id="prev" aria-label="Previous screenshot"><svg><use href="#next"/></svg></button>
+        <div id="filmstrip"></div>
+        <button class="icon-btn" id="next-shot" aria-label="Next screenshot"><svg><use href="#next"/></svg></button>
+      </div>
+      <a class="button primary" id="gallery-play"><svg><use href="#play"/></svg><span data-vi="Chơi ngay">Play now</span></a>
+    </div>
+  </dialog>
+  <main>
+    <section id="intro" class="hero">
+      <div class="city" aria-hidden="true">
+        <div class="night-sky"><i></i><i></i><i></i></div>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="bio">
+          <div class="greeting"><span class="wave" aria-hidden="true"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#e8aaff" d="M2 8h1v4H2zm1-2h1v2H3zm1-1h2v1H4zm11-4h3v1h-3zm3 1h2v1h-2zm2 1h1v2h-1zm1 2h1v2h-1z"/><path fill="#f28a44" d="M3 13h3v1h1v-1H6v-2H5V9h2v1h1V8H7V6h2v1h1V4h2v2h1v2h1V6h2v2h1v2h1v2h1v-2h1V9h2v7h-1v3h-2v2h-2v1h-6v-1H9v-1H7v-2H5v-2H3z"/><path fill="#ffd161" d="M3 13h2v1h2v1h2v-2H8v-1H7v-2H6V9h1v1h1v1h1v1h1v1h1v-2h-1V9H9V8H8V6h1v1h1v2h1v1h1v2h1v-2h-1V8h-1V6h-1V4h2v2h1v2h1v2h1v1h1V9h-1V7h1v1h1v2h1v2h1v2h1v-4h2v4h-1v3h-2v2h-2v1h-6v-1H9v-1H7v-1H6v-1H5v-1H3z"/></svg></span> <span data-vi="Xin chào, mình là">Hi, I’m</span></div>
+          <h1 data-vi="Nguyễn Thiên Hà">Thien Ha Nguyen</h1>
+          <div class="role">Game Developer<span class="cursor" aria-hidden="true"></span></div>
+          <p class="lead"><span data-vi="Tại">At</span> <strong>VNGGames</strong><span data-vi=", mình dùng Cocos và Unity để phát triển game Android, iOS và mini game TikTok. Mình phụ trách lập trình gameplay, tối ưu hiệu năng và phát hành game.">, I build Android and iOS games and TikTok mini games with Cocos and Unity. I work on gameplay, performance and publishing.</span></p>
+          <div class="cta">
+            <a class="button primary" href="#projects"><svg><use href="#controller"/></svg><span data-vi="Xem dự án">View projects</span></a>
+            <button class="button outline" id="about-open" aria-haspopup="dialog" aria-controls="about"><svg><use href="#user"/></svg><span data-vi="Về mình">More about me</span></button>
+          </div>
+          <div class="meta">
+            <a href="https://www.linkedin.com/in/nguyen-thien-ha-817014214" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#linkedin"/></svg></a>
+            <a href="https://goliathus-vn.itch.io/" target="_blank" rel="noopener" aria-label="itch.io" title="itch.io"><svg><use href="#itch"/></svg></a>
+            <a href="mailto:thienha151000@gmail.com" aria-label="Email" title="Email"><svg><use href="#mail"/></svg></a>
+            <span class="location"><svg><use href="#pin"/></svg><span data-vi="TP. Hồ Chí Minh, Việt Nam">Ho Chi Minh City, Vietnam</span></span>
+          </div>
+        </div>
+        <div class="studio">
+          <div class="sparkles" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="lives" aria-hidden="true">
+            <svg viewBox="0 0 13 12"><use href="#heart"/></svg>
+            <svg viewBox="0 0 13 12"><use href="#heart"/></svg>
+            <svg viewBox="0 0 13 12"><use href="#heart"/></svg>
+          </div>
+          <div class="console" role="group" aria-label="Game selector">
+            <div class="case">
+              <i class="power-led" aria-hidden="true"></i>
+              <div class="bezel">
+                <div class="screen">
+                  <button class="display" data-device="open">
+                    <span class="start-label"><svg><use href="#play"/></svg>PRESS START</span>
+                    <span class="game-label" aria-live="polite" hidden><strong></strong><span data-vi="Xem ảnh" class="peek">Preview</span></span>
+                  </button>
+                  <button id="cat" aria-label="Pet the cat"><svg aria-hidden="true" viewBox="0 0 13 12"><use href="#heart"/></svg></button>
+                </div>
+                <span class="engraved" aria-hidden="true">TH<span>•</span>01</span>
+              </div>
+              <div class="dpad">
+                <div class="cross" aria-hidden="true"></div>
+                <button class="west" data-device="prev"></button>
+                <button class="east" data-device="next"></button>
+                <button class="north" data-device="prev"></button>
+                <button class="south" data-device="next"></button>
+              </div>
+              <div class="action-keys">
+                <button class="key b-key" data-device="home">B</button>
+                <button class="key a-key" data-device="open">A</button>
+              </div>
+              <div class="switches">
+                <button data-device="next">SELECT</button>
+                <button data-device="open">START</button>
+              </div>
+              <div class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="cartridges">
+            <div class="titles" role="group" aria-label="Select game"></div>
+            <button class="screen-name" data-device="open"><span data-vi="Chọn game">Select game</span><svg aria-hidden="true"><use href="#next"/></svg></button>
+            <a class="quick-play" hidden><svg aria-hidden="true"><use href="#play"/></svg><span data-vi="Chơi ngay">Play now</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects">
+      <div class="section-head">
+        <h2><span class="pixel" data-icon="alien"></span><span data-vi="Dự án nổi bật">Featured projects</span></h2>
+        <span class="trace" aria-hidden="true"></span>
+        <div class="browse">
+          <span class="play-label"><svg><use href="#play"/></svg><span data-vi="3 bản chơi thử">3 playable demos</span></span>
+          <div class="layout" role="group" aria-label="Project view">
+            <button data-view="grid" aria-pressed="true" aria-controls="demos" aria-label="Grid view"><svg><use href="#grid"/></svg></button>
+            <button data-view="list" aria-pressed="false" aria-controls="demos" aria-label="List view"><svg><use href="#list"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="demo-note" data-vi="Từ năm 2023, mình phát triển game cá nhân bằng Unity, Cocos và công nghệ web.">Since 2023, I’ve been building personal games with Unity, Cocos and web technologies.</p>
+      <div class="cards playable" id="demos">
+        <article class="card">
+          <button class="preview" aria-haspopup="dialog" aria-labelledby="preview-tomorrow tomorrow-is-something">
+            <img class="cover" src="assets/games/tomorrow-is-something.webp" width="864" height="486" alt="">
+            <span><svg><use href="#photo"/></svg><span id="preview-tomorrow" data-vi="Xem ảnh">Preview</span></span>
+            <i class="reel" aria-hidden="true"><i></i><i></i><i></i></i>
+          </button>
+          <div class="card-body">
+            <h3 id="tomorrow-is-something">Tomorrow Is Something</h3>
+            <div class="tags"><span>HTML5</span><span>Horror</span><span class="in-progress" data-vi="Đang phát triển">In development</span></div>
+            <p data-vi="Kiểm tra giấy tờ và phát hiện kẻ giả dạng tại trạm kiểm soát năm 2627.">Check documents and spot impostors at a checkpoint in 2627.</p>
+            <div class="contribution">
+              <button type="button" class="role-toggle" aria-expanded="false" aria-controls="role-tomorrow-is-something">
+                <span class="maker"><svg aria-hidden="true"><use href="#user"/></svg><span data-vi="Phát triển độc lập">Solo developer</span></span>
+                <span class="ai"><svg aria-hidden="true"><use href="#ai-spark"/></svg><span data-vi="100% AI">100% AI</span></span>
+                <svg aria-hidden="true"><use href="#next"/></svg>
+              </button>
+              <div id="role-tomorrow-is-something" hidden><p data-vi="Mình định hướng dự án và dùng AI cho 100% quá trình phát triển game, từ phần hình ảnh đến cơ chế đối chiếu hồ sơ và kiểm định 12 dòng sinh vật.">I directed the project and used AI for 100% of game development, including the artwork, document checks and inspection mechanics for 12 creature lineages.</p></div>
+            </div>
+            <div class="launchers">
+              <button type="button" class="inspect" aria-haspopup="dialog" aria-labelledby="inspect-tomorrow-is-something tomorrow-is-something"><svg aria-hidden="true"><use href="#photo"/></svg><span id="inspect-tomorrow-is-something" data-vi="Xem ảnh">Preview</span></button>
+              <a href="game/play.html?game=tomorrow-is-something" class="play-now" aria-labelledby="play-tomorrow-is-something tomorrow-is-something"><svg aria-hidden="true"><use href="#play"/></svg><span id="play-tomorrow-is-something" data-vi="Chơi ngay">Play now</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <button class="preview" aria-haspopup="dialog" aria-labelledby="preview-last last-stand">
+            <img class="cover" src="assets/games/last-stand.webp" width="864" height="486" alt="">
+            <span><svg><use href="#photo"/></svg><span id="preview-last" data-vi="Xem ảnh">Preview</span></span>
+            <i class="reel" aria-hidden="true"><i></i><i></i><i></i></i>
+          </button>
+          <div class="card-body">
+            <h3 id="last-stand">Last Stand</h3>
+            <div class="tags"><span>Unity WebGL</span><span>Survival</span><span class="in-progress" data-vi="Đang phát triển">In development</span></div>
+            <p data-vi="Tìm nhu yếu phẩm và giữ cho cả nhóm sống sót trong 100 ngày.">Gather supplies and keep your crew alive for 100 days.</p>
+            <div class="contribution">
+              <button type="button" class="role-toggle" aria-expanded="false" aria-controls="role-last-stand">
+                <span class="maker"><svg aria-hidden="true"><use href="#user"/></svg><span data-vi="Phát triển độc lập">Solo developer</span></span>
+                <span class="ai"><svg aria-hidden="true"><use href="#ai-spark"/></svg><span data-vi="AI hỗ trợ 50%">50% AI assistance</span></span>
+                <svg aria-hidden="true"><use href="#next"/></svg>
+              </button>
+              <div id="role-last-stand" hidden><p data-vi="Mình thiết kế và lập trình hệ thống sinh tồn, thám hiểm và sự kiện qua bộ đàm, cân bằng tài nguyên và kiểm thử chiến dịch.">I designed and programmed the survival systems, exploration and radio events. I balanced resources and tested the campaign.</p></div>
+            </div>
+            <div class="launchers">
+              <button type="button" class="inspect" aria-haspopup="dialog" aria-labelledby="inspect-last-stand last-stand"><svg aria-hidden="true"><use href="#photo"/></svg><span id="inspect-last-stand" data-vi="Xem ảnh">Preview</span></button>
+              <a href="game/play.html?game=last-stand" class="play-now" aria-labelledby="play-last-stand last-stand"><svg aria-hidden="true"><use href="#play"/></svg><span id="play-last-stand" data-vi="Chơi ngay">Play now</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <button class="preview" aria-haspopup="dialog" aria-labelledby="preview-dead the-dead-keep-coming">
+            <img class="cover" src="assets/games/the-dead-keep-coming.webp" width="864" height="486" alt="">
+            <span><svg><use href="#photo"/></svg><span id="preview-dead" data-vi="Xem ảnh">Preview</span></span>
+            <i class="reel" aria-hidden="true"><i></i><i></i><i></i></i>
+          </button>
+          <div class="card-body">
+            <h3 id="the-dead-keep-coming">The Dead Keep Coming</h3>
+            <div class="tags"><span>Unity WebGL</span><span>Defense</span><span class="in-progress" data-vi="Đang phát triển">In development</span></div>
+            <p data-vi="Nâng cấp vũ khí và giữ vững hàng rào trước từng đợt zombie.">Upgrade your weapons and hold the barricade against waves of zombies.</p>
+            <div class="contribution">
+              <button type="button" class="role-toggle" aria-expanded="false" aria-controls="role-the-dead-keep-coming">
+                <span class="maker"><svg aria-hidden="true"><use href="#user"/></svg><span data-vi="Phát triển độc lập">Solo developer</span></span>
+                <span class="ai"><svg aria-hidden="true"><use href="#ai-spark"/></svg><span data-vi="AI hỗ trợ 50%">50% AI assistance</span></span>
+                <svg aria-hidden="true"><use href="#next"/></svg>
+              </button>
+              <div id="role-the-dead-keep-coming" hidden><p data-vi="Mình thiết kế và lập trình cơ chế chiến đấu, nâng cấp vũ khí và các đợt tấn công, cân bằng sát thương và kiểm thử hai chế độ chơi.">I designed and programmed combat, weapon upgrades and enemy waves. I balanced damage and tested both game modes.</p></div>
+            </div>
+            <div class="launchers">
+              <button type="button" class="inspect" aria-haspopup="dialog" aria-labelledby="inspect-the-dead-keep-coming the-dead-keep-coming"><svg aria-hidden="true"><use href="#photo"/></svg><span id="inspect-the-dead-keep-coming" data-vi="Xem ảnh">Preview</span></button>
+              <a href="game/play.html?game=the-dead-keep-coming" class="play-now" aria-labelledby="play-the-dead-keep-coming the-dead-keep-coming"><svg aria-hidden="true"><use href="#play"/></svg><span id="play-the-dead-keep-coming" data-vi="Chơi ngay">Play now</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="section-head more-title">
+        <h2><span class="pixel" data-icon="star"></span><span data-vi="Dự án khác">More projects</span></h2>
+        <span class="trace" aria-hidden="true"></span>
+        <a class="profile-link" href="https://goliathus-vn.itch.io/" target="_blank" rel="noopener"><svg><use href="#itch"/></svg>itch.io<svg><use href="#external"/></svg></a>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img class="cover" loading="lazy" decoding="async" src="assets/games/falling-block-puzzle.webp" width="272" height="272" alt="">
+          <div class="card-body">
+            <div class="tags"><span>Cocos 2D</span><span>Puzzle</span></div>
+            <h3><a href="https://goliathus-vn.itch.io/falling-block-puzzle" target="_blank" rel="noopener">Falling Block Puzzle<svg><use href="#external"/></svg></a></h3>
+            <p data-vi="Xếp khối trong ba chế độ Normal, Marathon và Invisible.">Stack falling blocks in Normal, Marathon or Invisible mode.</p>
+            <div class="contribution">
+              <button type="button" class="role-toggle" aria-expanded="false" aria-controls="role-falling-block-puzzle">
+                <span class="maker"><svg aria-hidden="true"><use href="#user"/></svg><span data-vi="Phát triển độc lập">Solo developer</span></span>
+                <span class="ai"><svg aria-hidden="true"><use href="#ai-spark"/></svg><span data-vi="AI hỗ trợ 50%">50% AI assistance</span></span>
+                <svg aria-hidden="true"><use href="#next"/></svg>
+              </button>
+              <div id="role-falling-block-puzzle" hidden><p data-vi="Mình lên ý tưởng, lập kế hoạch, thiết kế lối chơi, lập trình game bằng Cocos 2D và kiểm thử cả ba chế độ.">I came up with the concept, planned development, designed the gameplay, programmed the game in Cocos 2D and tested all three modes.</p></div>
+            </div>
+            <div class="card-foot"><svg><use href="#play"/></svg><span data-vi="Chơi trên itch.io">Play on itch.io</span><time datetime="2026-09">09/2026</time></div>
+          </div>
+        </article>
+        <article class="card">
+          <img class="cover" loading="lazy" decoding="async" src="assets/games/dont-tread-on-me.webp" width="630" height="500" alt="">
+          <div class="card-body">
+            <div class="tags"><span>Idle</span><span>Roguelite</span><span>Web Audio</span></div>
+            <h3><a href="https://goliathus-vn.itch.io/dont-tread-on-me" target="_blank" rel="noopener">Don’t Tread on Me<svg><use href="#external"/></svg></a></h3>
+            <p data-vi="Mở đường cho rắn đuôi chuông Coil vượt qua bão cát.">Build a path through sandstorms for Coil the rattlesnake.</p>
+            <div class="contribution">
+              <button type="button" class="role-toggle" aria-expanded="false" aria-controls="role-dont-tread-on-me">
+                <span class="maker"><svg aria-hidden="true"><use href="#user"/></svg><span data-vi="Phát triển độc lập">Solo developer</span></span>
+                <span class="ai"><svg aria-hidden="true"><use href="#ai-spark"/></svg><span data-vi="100% AI">100% AI</span></span>
+                <svg aria-hidden="true"><use href="#next"/></svg>
+              </button>
+              <div id="role-dont-tread-on-me" hidden><p data-vi="Mình định hướng dự án và dùng AI trong toàn bộ quá trình phát triển, từ thiết kế và lập trình bốn giai đoạn chơi (xây đường, di chuyển, vượt bão và nâng cấp) đến tạo hình ảnh, âm thanh và kiểm thử.">I directed the project and used AI throughout development, from designing and programming the four phases of each run (Build, Move, Storm and Upgrade) to creating the graphics, producing the sound and testing the game.</p></div>
+            </div>
+            <div class="card-foot"><svg><use href="#play"/></svg><span data-vi="Chơi trên itch.io">Play on itch.io</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img class="cover" loading="lazy" decoding="async" src="assets/games/pipkin-village.webp" width="630" height="500" alt="">
+          <div class="card-body">
+            <div class="tags"><span>Idle</span><span>Strategy</span><span>Web Audio</span></div>
+            <h3><a href="https://goliathus-vn.itch.io/pipkin-village" target="_blank" rel="noopener">Pipkin Village<svg><use href="#external"/></svg></a></h3>
+            <p data-vi="Nối các ngôi nhà để Pipkin thu thập tài nguyên và mở rộng làng.">Connect huts so the Pipkin can gather resources and grow their village.</p>
+            <div class="contribution">
+              <button type="button" class="role-toggle" aria-expanded="false" aria-controls="role-pipkin-village">
+                <span class="maker"><svg aria-hidden="true"><use href="#user"/></svg><span data-vi="Phát triển độc lập">Solo developer</span></span>
+                <span class="ai"><svg aria-hidden="true"><use href="#ai-spark"/></svg><span data-vi="100% AI">100% AI</span></span>
+                <svg aria-hidden="true"><use href="#next"/></svg>
+              </button>
+              <div id="role-pipkin-village" hidden><p data-vi="Mình định hướng dự án và dùng AI ở mọi khâu, từ thiết kế mạng lưới đường đi, lập trình đèn giao thông và cơ chế thu thập tài nguyên đến tạo hình ảnh, âm thanh và kiểm thử.">I directed the project and used AI at every stage to design the road network, program traffic lights and resource collection, create the visuals and sound, and test the game.</p></div>
+            </div>
+            <div class="card-foot"><svg><use href="#play"/></svg><span data-vi="Chơi trên itch.io">Play on itch.io</span></div>
+          </div>
+        </article>
+      </div>
+      <article class="project-row graduation">
+        <div><div class="jelly" aria-hidden="true"><i></i></div><h3>JellyShowdown</h3><p>Unity 3D · 02/2024 – 08/2024</p></div>
+        <div class="contribution">
+          <p data-vi="Game nhiều người chơi kết hợp đua xe và bắn súng góc nhìn thứ nhất.">A multiplayer racer with first-person combat.</p>
+          <button type="button" class="role-toggle" aria-expanded="false" aria-controls="role-jelly">
+            <span class="maker"><svg aria-hidden="true"><use href="#user"/></svg><span data-vi="Lập trình gameplay &amp; thiết kế game">Gameplay Programmer &amp; Game Designer</span></span>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </button>
+          <div id="role-jelly" hidden><p data-vi="Trong đồ án tốt nghiệp tại FPT Aptech, mình tham gia phát triển game nhiều người chơi kết hợp bắn súng góc nhìn thứ nhất và đua xe. Mình lập trình cơ chế ngắm bắn và di chuyển, xây dựng giao diện, kỹ năng và bản đồ, đồng thời tham gia thiết kế game.">For my FPT Aptech graduation project, I worked on a multiplayer game combining first-person shooting and racing. I programmed aiming and movement, worked on the UI, skills and maps, and contributed to game design.</p></div>
+        </div>
+        <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1CsAbnQpKZyKaWiOCKV_QmzGOyHskmfQl?usp=drive_link"><span data-vi="Xem demo">Watch demos</span><svg><use href="#external"/></svg></a>
+      </article>
+    </section>
+
+    <section class="wrap section" id="experience">
+      <div class="career-heading">
+        <h2><span class="pixel" data-icon="case"></span><span data-vi="Kinh nghiệm làm việc">Work experience</span></h2>
+        <div class="studio-scene" aria-hidden="true">
+          <img width="940" height="940" src="assets/saigon-studio.webp" alt="" loading="lazy">
+          <i class="beacon-light"></i><i class="lantern"></i><i class="shooting-star"></i>
+        </div>
+      </div>
+      <div class="timeline">
+        <article>
+          <div class="date">06/2025 – <span data-vi="Hiện tại">Present</span></div>
+          <div><span class="job-icon" aria-hidden="true"><svg><use href="#controller"/></svg></span><h3>Game Developer</h3><strong>VNGGames · FGS</strong>
+            <ul>
+              <li><b data-vi="Phát triển game bằng Cocos và Unity,">Developing games with Cocos and Unity,</b> <span data-vi="sử dụng công cụ AI để hỗ trợ bản địa hóa văn bản trong game từ tiếng Trung sang tiếng Việt và tiếng Anh.">leveraging AI tools to assist with localizing in-game Chinese text into Vietnamese and English.</span></li>
+              <li><b data-vi="Phát triển game native cho Android, iOS và mini game TikTok,">Developing native Android/iOS games and TikTok mini games,</b> <span data-vi="từ khâu lập trình, tối ưu hiệu năng đến phát hành trên từng nền tảng.">from implementation and optimization to publishing on each platform.</span></li>
+              <li><b data-vi="Sửa lỗi văn bản, lối chơi và logic trong game">Fixing in-game text, gameplay, and logic issues</b> <span data-vi="để game hoạt động đúng và phù hợp với văn hóa của người chơi Việt Nam và quốc tế.">to ensure the games are culturally and functionally suitable for Vietnamese/Global players.</span></li>
+              <li><b data-vi="Sử dụng AI và các công cụ tự động hóa">Using AI and automation tools</b> <span data-vi="để đẩy nhanh công việc phát triển hằng ngày và xây dựng game hoàn chỉnh từ khâu thiết kế, lập trình, kiểm thử đến phát hành.">to support/speed up daily development tasks, and to build complete games from scratch to release (design, coding, testing)</span></li>
+              <li><b data-vi="Sử dụng TCSAS">Using TCSAS</b> <span data-vi="để triển khai game Unity và Cocos lên các container trên Tencent Cloud.">to deploy Unity/Cocos games to Tencent Cloud containers.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article>
+          <div class="date">02/2022 – 12/2024</div>
+          <div><span class="job-icon" aria-hidden="true"><svg><use href="#classroom"/></svg></span><h3 data-vi="Giảng viên thỉnh giảng">Guest Lecturer</h3><strong data-vi="Cao đẳng Bình Minh Sài Gòn">Binh Minh Sai Gon College</strong>
+          <p data-vi="Giảng dạy lập trình, kỹ năng sử dụng máy tính và tin học văn phòng cơ bản cho sinh viên.">Teaching programming and basic computer/office skills to students.</p></div>
+        </article>
+        <article>
+          <div class="date">02/2022 – 05/2022</div>
+          <div><span class="job-icon" aria-hidden="true"><svg><use href="#code"/></svg></span><h3 data-vi="Thực tập sinh">Intern</h3><strong>Nextcom Technology</strong>
+          <p data-vi="Nghiên cứu và phát triển các thuật toán nhận diện khuôn mặt, tích hợp các thuật toán này vào hệ thống camera giám sát.">Researching and developing facial recognition algorithms, and integrating them with surveillance camera systems.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="skills">
+      <div class="section-head"><h2><span class="pixel" data-icon="bolt"></span><span data-vi="Kỹ năng">Skills</span></h2><span class="trace" aria-hidden="true"></span>
+        <p class="english"><svg><use href="#globe"/></svg><span data-vi="Tiếng Anh · B1">English · B1</span></p>
+      </div>
+      <div class="skills-grid">
+        <article>
+          <div class="hologram" aria-hidden="true">
+            <i class="circuit"></i>
+            <div class="projector"><i></i></div>
+            <span class="collectible"></span>
+            <i class="nova"></i><i class="nova"></i>
+          </div>
+          <h3 data-vi="Phát triển game">Game development</h3><div class="tags"><span>Unity</span><span>Cocos</span><span>Android / iOS</span><span>TikTok Mini Games</span><span data-vi="Bản địa hóa">Localization</span></div></article>
+        <article>
+          <div class="hologram" aria-hidden="true">
+            <i class="circuit"></i>
+            <div class="projector"><i></i></div>
+            <span class="collectible"></span>
+            <i class="nova"></i><i class="nova"></i>
+          </div>
+          <h3 data-vi="Lập trình &amp; triển khai">Programming & deployment</h3><div class="tags"><span>C#</span><span>JavaScript</span><span>TypeScript</span><span>Tencent Cloud</span><span>TCSAS</span></div></article>
+        <article>
+          <div class="hologram" aria-hidden="true">
+            <i class="circuit"></i>
+            <div class="projector"><i></i></div>
+            <span class="collectible"></span>
+            <i class="nova"></i><i class="nova"></i>
+          </div>
+          <h3 data-vi="AI &amp; tự động hóa">AI & automation</h3><div class="tags"><span data-vi="Nghiên cứu với AI">AI-assisted research</span><span data-vi="Lập trình với AI">AI-assisted coding</span><span data-vi="Tự động hóa quy trình">Workflow automation</span></div></article>
+      </div>
+
+    </section>
+
+    <section class="wrap section" id="education">
+      <div class="section-head"><h2><span class="pixel" data-icon="cap"></span><span data-vi="Học vấn & chứng chỉ">Education & certificates</span></h2><span class="trace" aria-hidden="true"></span></div>
+      <div class="credentials">
+        <article>
+          <div class="insignia" aria-hidden="true"><i></i><span class="collectible"></span></div>
+          <div class="date"><svg aria-hidden="true"><use href="#calendar"/></svg>07/2023 – 08/2024</div><div><h3>FPT Aptech</h3><p data-vi="Phát triển game với Unity">Game Development with Unity</p><span class="grade"><svg aria-hidden="true"><use href="#grade-star"/></svg><span data-vi="Tốt nghiệp loại Giỏi">Graduated with Distinction</span></span></div></article>
+        <article>
+          <div class="insignia" aria-hidden="true"><i></i><span class="collectible"></span></div>
+          <div class="date"><svg aria-hidden="true"><use href="#calendar"/></svg>09/2023 – 12/2023</div><div><h3 data-vi="Viện Đào tạo và Phát triển Nhân lực">Institute for Human Resource Training and Development</h3><p data-vi="Chứng chỉ nghiệp vụ sư phạm">Certificate in Pedagogy</p><span class="grade"><svg aria-hidden="true"><use href="#grade-star"/></svg><span data-vi="Xếp loại Khá">Good</span></span></div></article>
+        <article>
+          <div class="insignia" aria-hidden="true"><i></i><span class="collectible"></span></div>
+          <div class="date"><svg aria-hidden="true"><use href="#calendar"/></svg>08/2018 – 12/2022</div><div><h3 data-vi="Đại học Công nghệ TP. Hồ Chí Minh (HUTECH)">HUTECH University of Technology</h3><p data-vi="Công nghệ thông tin">Information Technology</p><span class="grade"><svg aria-hidden="true"><use href="#grade-star"/></svg><span data-vi="Tốt nghiệp loại Khá">Graduated with a Good grade</span></span></div></article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="horizon" aria-hidden="true"><i class="comet"></i><i class="comet"></i></div>
+    <div class="wrap contact">
+      <div class="identity">
+        <div class="portrait-orbit"><img src="assets/portrait.jpg" width="112" height="112" alt="Thien Ha Nguyen"><i aria-hidden="true"></i></div>
+        <div><h2 data-vi="Liên hệ với mình">Get in touch</h2><p data-vi="Nguyễn Thiên Hà · Game Developer">Thien Ha Nguyen · Game Developer</p><p data-vi="Quận 1, TP. Hồ Chí Minh, Việt Nam">District 1, Ho Chi Minh City, Vietnam</p>
+          <div class="local-time"><svg aria-hidden="true"><use href="#clock-face"/></svg><time></time><span>UTC+7</span></div>
+        </div>
+      </div>
+      <div class="transmission" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="details">
+        <div><svg aria-hidden="true"><use href="#mail"/></svg><a href="mailto:thienha151000@gmail.com">thienha151000@gmail.com</a><button id="copy" aria-label="Copy email" title="Copy email"><svg><use href="#copy-icon"/></svg></button><span role="status"></span></div>
+        <a href="tel:+84969503361"><svg aria-hidden="true"><use href="#phone"/></svg>+84 969 503 361</a>
+        <div><a href="https://www.linkedin.com/in/nguyen-thien-ha-817014214" target="_blank" rel="noopener"><svg><use href="#linkedin"/></svg>LinkedIn <svg><use href="#external"/></svg></a><a href="https://goliathus-vn.itch.io/" target="_blank" rel="noopener"><svg><use href="#itch"/></svg>itch.io <svg><use href="#external"/></svg></a></div>
+      </div>
+    </div>
+    <div class="wrap end"><span data-vi="© Nguyễn Thiên Hà">© Thien Ha Nguyen</span>
+      <button id="motion" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="#pause-fx"/></svg><span data-vi="Hiệu ứng">Motion</span></button>
+      <a href="#intro"><span data-vi="Về đầu trang">Back to top</span><svg><use href="#arrow"/></svg></a></div>
+  </footer>
+</body>
+</html>

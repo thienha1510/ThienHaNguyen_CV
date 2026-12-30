@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tomorrow">
+  <link rel="manifest" href="game.webmanifest">
+  <meta name="theme-color" content="#242821">
+  <title>Tomorrow is something</title>
+  <link rel="stylesheet" href="style.css?v=0.54.0">
+  <script src="script.js?v=0.54.0" defer></script>
+</head>
+<body>
+  <aside id="turnDevice" role="status" hidden>
+    <div class="turnPanel"><span>GOLIATHUS  /  NEXUS</span>
+      <div class="turnPhone" aria-hidden="true">↻</div>
+      <strong lang="en">Turn your phone sideways</strong>
+      <strong lang="vi">Xoay ngang điện thoại</strong>
+      <p id="turnHint"></p>
+    </div>
+  </aside>
+  <div id="gameFrame">
+  <main id="app">
+    <section id="loading" class="loading" aria-live="polite"><span class="eyebrow">INSTITUTE OF HUMAN CONTINUANCE</span><h1>Tomorrow<br><em>is something</em></h1><p id="loadStatus">Opening the archive…</p></section>
+    <section id="menu" hidden aria-labelledby="gameTitle">
+      <div class="menuShade"></div>
+      <div class="menuBody"><span class="eyebrow" data-i18n="institute"></span><div class="edition">NEXUS · 2627 · PROJECT THRESHOLD</div><h1 id="gameTitle">Tomorrow<br><em>is something</em></h1><p class="menuTag" data-i18n="tagline"></p><nav id="menuActions" aria-label="Main menu"></nav><p class="credit"><span data-author>Made by Ha Thien Nguyen</span></p></div>
+      <aside class="menuRecord"><span class="eyebrow" data-i18n="personnel"></span><p class="recordNumber">NO. 02627 / G-01</p><h2>GOLIATHUS</h2><p data-i18n="menuNote"></p><div class="redStamp">CLASSIFIED</div><p class="fineprint" data-i18n="menuFooter"></p></aside>
+      <div class="menuBottom"><span>NEXUS / SECTOR 09</span><button data-action="fullscreen" type="button" class="quiet" aria-pressed="false">Full screen</button><button data-action="settings" class="quiet" id="menuLanguage">ENGLISH / TIẾNG VIỆT</button></div>
+    </section>
+    <section id="workspace" hidden aria-label="Laboratory">
+      <header class="topbar"><button class="brand" data-action="pause">T<span class="brandDot">.</span></button><div class="topIdentity"><strong>GOLIATHUS</strong><span id="topDay"></span></div><div id="phaseLabel" class="phaseLabel"></div><div id="topResources"></div><button data-action="journal" class="quiet" data-i18n="journal"></button><button data-action="pause" class="quiet" aria-label="Pause">Ⅱ</button></header>
+      <div id="taskGuide" role="status"></div>
+      <section id="theatre" class="theatre" aria-label="Observation window"><canvas id="scene" width="1600" height="900" aria-label="Illustrated laboratory scene"></canvas><button id="observeResident" hidden data-action="observeResident"><span>Observe</span></button><div id="diagnosticOverlay" class="diagnosticPlate" role="img" hidden></div><div class="theatreTop"><span id="scenePlate" class="eyebrow"></span><span id="sceneStatus"></span></div><div id="subjectCaption" class="subjectCaption"></div><div id="trialClock" hidden role="timer"><b></b><time></time><span></span><i></i></div><div id="specimenButtons" class="specimenButtons"></div><div id="innerThought" role="status" hidden></div><div id="inkImprint" hidden></div><div id="sceneSubtitle" class="sceneSubtitle" role="status"></div><div id="transition" class="transition" hidden><span class="eyebrow">PROJECT THRESHOLD</span><p id="transitionText"></p><button class="quiet" data-action="skipTransition" data-i18n="skip"></button></div></section>
+      <section id="audit46" hidden></section>
+      <section id="checkpoint45" hidden></section>
+      <section id="paperWorkspace" hidden aria-label="Raised paperwork"><header id="paperHandle"><b id="paperTitle"></b><small>↔</small><button data-action="lowerPapers">↓ <span data-i18n="close"></span></button></header><aside id="witnessLine" hidden aria-live="polite"></aside><div id="paperMentorSlot"><div id="caseRail"></div></div><section id="desk" class="desk" aria-label="Workstation">
+        <article class="deskPanel paper" id="dossierPanel"><div class="panelHeader"><span id="dossierLabel" class="eyebrow"></span><span id="dossierCode"></span></div><div id="dossierContent" class="panelContent"></div></article>
+        <article class="deskPanel instrument" id="actionPanel"><div class="panelHeader"><span id="actionLabel" class="eyebrow"></span><span id="actionMeta"></span></div><div id="actionContent" class="panelContent"></div></article>
+        <article class="deskPanel ledger" id="ledgerPanel"><div class="panelHeader"><span id="ledgerLabel" class="eyebrow"></span><span id="ledgerMeta"></span></div><div id="ledgerContent" class="panelContent"></div></article>
+      </section>
+      </section><section id="tabletop" aria-label="Physical desk objects"></section>
+      <aside id="mentor" hidden><div id="mentorFace" aria-hidden="true"></div><b id="mentorName"></b><p id="mentorMessage"></p><small id="mentorHint"></small><div id="mentorActions"><button data-action="mentorHelp">?</button><button id="mentorSkip" data-action="mentorDismiss"></button></div></aside>
+      <button id="pauseHotspot" data-action="pause" aria-label="Pause game"></button>
+<aside id="contact37" hidden></aside><aside id="unit37" hidden></aside>
+<aside id="ledTerminal" aria-label="Laboratory status terminal"><div class="ledScreen"><b id="ledShift"></b><span id="ledPhase"></span><span id="ledQuota"></span><strong id="ledDiscipline"></strong></div></aside>
+<footer class="statusbar"><span id="footerStatus"></span><span> <span data-author>Made by Ha Thien Nguyen</span> </span><button class="quiet" data-action="settings">EN / VI</button></footer>
+    </section>
+    <section id="ending" hidden></section>
+  </main>
+  <div id="modalLayer" class="modalLayer" hidden><section id="modal" class="modal paper" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalHeader"><span class="eyebrow">THRESHOLD / RECORD</span><button class="quiet" data-action="closeModal" aria-label="Close">×</button></div><h2 id="modalTitle"></h2><div id="modalContent"></div><div id="modalActions" class="modalActions"></div></section></div>
+  <div id="restCurtain" hidden aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+  <dialog id="displayHelp" aria-labelledby="displayTitle">
+    <h2 id="displayTitle"></h2><p id="displayReason"></p><p id="displayTip"></p>
+    <form method="dialog"><a id="openGameTab" target="_blank" rel="noopener"></a><button autofocus></button></form>
+  </dialog>
+</body>
+</html>
+

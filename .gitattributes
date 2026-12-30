@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+# Preserve packaged game files exactly, including the generated scripts.
+game/** -text
+*.unityweb binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary
+*.ico binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.wav binary
+*.mp3 binary

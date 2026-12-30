@@ -1,0 +1,222 @@
+/* Saigon at blue hour. The game builds use an independent UI. */
+.portfolio {
+  --bg:#060b18; --sky-edge:#060b18; --ice:#74ecff; --focus:#82f3ff; --accent:#96dfff;
+  --beam:102 213 255; --muted:#bbc9e2; --line:#223453; --panel:#10192f;
+  --plate:linear-gradient(135deg,#14213b,#0b1226 68%); --stroke:#618ece50;
+}
+[data-scene=day] .portfolio { --ice:#4430a4; --plate:#f8faff; --stroke:#b7c2e2 }
+html:not([data-scene=day]) .portfolio .topbar { background:#060c1bf0; border-color:#8acbff29 }
+.portfolio main { background:var(--bg) }
+main::before {
+  mask-image:linear-gradient(transparent 480px,black 840px);
+  background:radial-gradient(ellipse 48% 730px at 2% 15%,#0b81bf26,transparent),
+    radial-gradient(ellipse 48% 800px at 98% 33%,#6334d329,transparent),
+    radial-gradient(ellipse 52% 640px at 8% 72%,#1672b52b,transparent),
+    radial-gradient(#9dbfff12 .8px, transparent 1px) center / 23px 23px;
+}
+nav a[aria-current],.brand span,.location svg { color:var(--ice) }
+nav a::after,.progress { background:linear-gradient(90deg,#4aeaff,#9981ff); box-shadow:0 0 15px #69ddff6b }
+.download { background:#13305570; border-color:#6ec6ff70; color:#d6f5ff }
+.download:hover { background:#15456b }
+html:not([data-scene=day]) .topbar .lang button[aria-pressed=true] { background:#73caff2e; color:#c6faff }
+.actions { gap:10px }
+.hero { background:#050b1b }
+.city { background-size:100% 100%; background-position:center bottom }
+.city::before {
+  background:linear-gradient(90deg,#030917f5,#04102beb 23%,#050d28dc 34%,#080e28bd 41%,#07204d10 50%,#090d2926 98%);
+}
+.city::after {
+  background:linear-gradient(0deg,var(--sky-edge),#060b18c9 5%,#060b182f 18%,transparent 36%,#040c241a 86%,#030a1e66);
+}
+[data-scene=day] .hero .city::before { background:linear-gradient(90deg,#f6f8ff,#f3f8fff2 24%,#eef7ffea 36%,#e4eeffbb 42%,#e4eaff04 50%) }
+.greeting { color:#d1deff; font-weight:600 }
+.greeting::after { content:""; height:1px; width:62px; background:linear-gradient(90deg,#5dcfff9e,transparent) }
+.bio h1 { font-size:min(5.05vw,74px); line-height:1.18; margin:11px 0 4px; letter-spacing:-.054em }
+.role { background:linear-gradient(110deg,#69f7ff,#8cbeff 47%,#bca0ff 83%,#ec9cff); background-clip:text; letter-spacing:-.043em }
+.cursor { background:#83eeff; box-shadow:0 0 16px #82ecffa6 }
+.lead { max-width:min(36vw,525px); color:#dee8fc; text-shadow:0 1px 6px #02091e }
+[data-scene=day] .lead { text-shadow:0 1px 6px white }
+.cta .button,.download { border-radius:10px }
+html:not([data-scene=day]) :is(.portfolio .primary,#projects .play-now,#gallery-play) {
+  color:#061528; border-color:#a9f8ff80; background:linear-gradient(112deg,#67f3fb,#83ceff 64%,#aaacff);
+  box-shadow:0 2px 0 #3177a9,0 6px 28px #21c4f93d,inset 0 1px 1px #d6ffff90;
+}
+.hero .cta .outline { background:#0d1b37c9; border-color:#8cb3f87a }
+.hero .cta .outline:hover { background:#183661 }
+.cta .outline svg { color:#a7e4ff }
+.meta a { background:#0c1933cc; color:#daebff; border-color:#8ac9ff4a }
+.meta a:hover { color:#9af9ff; border-color:#77ecff; background:#14426c70 }
+.meta .location { color:#e0ebff }
+.hero .cta .button { position:relative; overflow:hidden }
+.cta .button::before {
+  content:""; position:absolute; top:0; bottom:0; left:-35%; width:28%; transform:skewX(-24deg);
+  background:linear-gradient(90deg,transparent,#fff5,transparent); pointer-events:none;
+}
+.cta .button:is(:hover,:focus-visible)::before { animation:glint .64s ease }
+@keyframes glint { to { left:125% } }
+
+/* Anodized shell, luminous edge and glass. */
+@media(min-width:761px) {
+  .studio { width:87%; justify-self:center; margin-top:-30px }
+  .cartridges { bottom:-17%; left:51% }
+  .lives { top:-6% }
+}
+.studio:not(.paused) .bezel::after {
+  background:linear-gradient(118deg,transparent 35%,#adf6ff20 45%,transparent 55%) 110% 0 / 340% 100%;
+  animation:glass-reflection 12s ease-in-out infinite;
+}
+@keyframes glass-reflection {
+  0%,74% { background-position:108% 0 }
+  94%,100% { background-position:-8% 0 }
+}
+.studio::before { background:#1e4bd978 }
+.console { transform:perspective(164cqw) rotateX(10deg) rotateY(-11deg) rotateZ(-9deg) }
+html:not([data-scene=day]) .case {
+  background:linear-gradient(144deg,#759ece 0%,#3a5076 8%,#192b48 26%,#0b182e 55%,#293960 79%,#493d7e 100%);
+  box-shadow:inset .22cqw .35cqw .26cqw #c5faffbb,inset -.22cqw -.38cqw .36cqw #090922bf,
+    inset .3cqw .4cqw 1.8cqw #95c9ff7a,inset -.65cqw -.44cqw 1.1cqw #8164ff61,
+    0 .39cqw .1cqw #090f24,0 .58cqw .12cqw #95faff,.1cqw .8cqw .66cqw #2ad7ff,
+    .18cqw 1.3cqw 0 #354976,.26cqw 2.1cqw 0 #1f2d53,.3cqw 2.4cqw .24cqw #090b24,
+    .42cqw 2.55cqw .2cqw #9381fc,1cqw 5cqw 4cqw #03081ee0,1cqw 7cqw 12cqw #060b33ab;
+}
+.case::after {
+  content:""; position:absolute; border-radius:8.9cqw; inset:1cqw; pointer-events:none;
+  border:1px solid #b5e1ff44; border-right-color:#debaff57; border-left-color:#7cecff99;
+}
+html:not([data-scene=day]) .bezel {
+  background:linear-gradient(130deg,#162942,#040815 56%,#172140);
+  box-shadow:0 -.22cqw .2cqw #030619,0 .23cqw .16cqw #7bbaff99,inset 0 0 0 .28cqw #090b1a;
+}
+html:not([data-scene=day]) :is(.dpad,.action-keys) {
+  background:linear-gradient(170deg,#070e24,#26385c);
+  box-shadow:inset 0 .32cqw .5cqw #02081b,0 .18cqw .1cqw #8bceff9c;
+}
+html:not([data-scene=day]) .cross::before { background:linear-gradient(160deg,#425575,#17243b 55%,#0f192c) }
+html:not([data-scene=day]) .dpad button { color:#87edff; filter:drop-shadow(0 0 .4cqw #35bbff) }
+html:not([data-scene=day]) .switches button { color:#b9ddff }
+html:not([data-scene=day]) .switches button::before { background:linear-gradient(#56698c,#05112a); box-shadow:0 .35cqw #01081c,0 .5cqw .2cqw #5cb5f479 }
+html:not([data-scene=day]) .grille i { background:#0b1125; box-shadow:inset 0 .2cqw .22cqw #030412,.12cqw .15cqw .13cqw #9aa4fa }
+html:not([data-scene=day]) .a-key { background:linear-gradient(145deg,#b5ffff,#47e6ff 45%,#2699df); color:#081e38; box-shadow:inset .18cqw .25cqw .3cqw white,0 .5cqw #126489,0 0 1.7cqw #46ebff91 }
+html:not([data-scene=day]) .b-key { background:linear-gradient(145deg,#b1adff,#8250e5 56%,#5528be); color:white; box-shadow:inset .16cqw .28cqw .3cqw #ffe8ffba,0 .5cqw #361779,0 0 1.5cqw #804fffad }
+.sparkles i { color:#88efff; width:2.6cqw }
+.cartridges { background:#08132cdc; border-color:#9cdfff87; box-shadow:inset 0 1px #a6dfff1a,0 8px 24px #030a2377 }
+.cartridge[aria-pressed=true] { box-shadow:0 0 0 2px #86edff,0 0 15px #228ff979 }
+.quick-play,.quick-play:hover { background:#9aefff; color:#06203c }
+.quick-play:hover { filter:brightness(1.13) }
+.screen-name { color:#f2fbff }
+
+/* The same skyline and accent lighting continue through the CV. */
+.trace { background:linear-gradient(90deg,#52e4ff6b,#4f8bb834 72%,#8f8dfe55) }
+.trace::before { background:linear-gradient(90deg,transparent,#8bfbff); box-shadow:0 0 9px #52bdff }
+.trace::after { background:repeating-linear-gradient(110deg,#70b9e8 0 3px,transparent 3px 7px) }
+.section h2 .pixel { filter:hue-rotate(-58deg) }
+html:not([data-scene=day]) :is(#projects .cards .card,.skills-grid article,.credentials article,.contact,#experience .timeline article>div:last-child,.graduation) {
+  background:radial-gradient(ellipse 90% 58% at 90% 0%,rgb(var(--light) / .09),transparent), var(--plate);
+  border-color:rgb(var(--light) / .29);
+}
+html:not([data-scene=day]) :is(#projects .cards .card,.skills-grid article,.credentials article,.contact,#experience .timeline article>div:last-child,.graduation):is(:hover,:focus-within) { border-color:rgb(var(--light) / .72) }
+html:not([data-scene=day]) #projects .playable:not(.compact) .preview::after { background:linear-gradient(transparent 36%,#080c2036 60%,#10192df2) }
+html:not([data-scene=day]) .layout { background:#0f1d32; border-color:#304761 }
+html:not([data-scene=day]) .layout button[aria-pressed=true] { background:#214362; color:#a7f6ff }
+html:not([data-scene=day]) :is(#gallery,#about) { background:#0c172e; border-color:#94ddff55 }
+.portfolio .horizon, [data-scene=day] .portfolio .horizon {
+  background-image:url(saigon-night.webp); background-position:center 78%; background-size:max(100%,810px) auto;
+  opacity:.77; mask-image:linear-gradient(transparent,#000 55%,#000 80%,transparent);
+}
+[data-scene=day] .portfolio .horizon { background-image:url(saigon-day.webp) }
+
+/* Compact sound controls near the theme switch. */
+.sound { position:relative; flex:none }
+#mixer {
+  display:flex; align-items:center; justify-content:center; gap:8px; height:36px; padding:0 11px;
+  border-radius:10px; border:1px solid var(--stroke); background:#7499e510; color:var(--ice); font-weight:750; font-size:13px;
+}
+#mixer:hover,#mixer[aria-expanded=true] { border-color:var(--ice); background:#78dfff18 }
+.equalizer { display:flex; gap:2px; height:18px; align-items:center }
+.equalizer i { width:2px; height:6px; background:currentColor; border-radius:2px }
+.equalizer i:nth-child(2) { height:13px; animation-delay:-.5s }
+.equalizer i:nth-child(3) { height:18px; animation-delay:-.26s }
+.equalizer i:nth-child(4) { height:10px; animation-delay:-.15s }
+.equalizer i:last-child { animation-delay:-.4s }
+.playing .equalizer i { animation-name:equalize; animation-duration:.62s; animation-direction:alternate; animation-iteration-count:infinite }
+@keyframes equalize { 0% { transform:scaleY(.28) } 65% { transform:scaleY(1.15) } 100% { transform:scaleY(.8) } }
+#mix {
+  position:absolute; top:calc(100% + 14px); right:-30px; width:min(304px,92vw); border:1px solid var(--stroke);
+  background:var(--plate); border-radius:18px; padding:15px 18px 10px; color:inherit; box-shadow:0 18px 50px #03092747;
+  animation:mixIn .2s ease-out; font-size:14px;
+}
+@keyframes mixIn { from { opacity:0; transform:translateY(-5px) } }
+#mix button,.level { width:100%; display:flex; align-items:center; gap:12px; min-height:42px; text-align:left }
+#music small { color:var(--muted); font-weight:600; font-size:12px; display:block }
+#music strong { letter-spacing:-.03em; font-size:17px }
+#mix button:hover { color:var(--ice) }
+.album { background:linear-gradient(#06152a44,#03113c77),url(saigon-night.webp) center / cover; width:49px; height:49px; display:grid; place-items:center; border-radius:12px; border:1px solid #b6edffc9; color:#fff }
+.album svg { width:28px; height:28px; padding:4px; background:#060923ac; border-radius:50% }
+#mix .level { margin:8px 0; font-size:13px }
+#volume { min-width:0; flex:1; cursor:pointer; accent-color:var(--ice); margin:0 }
+#mix output { font-variant-numeric:tabular-nums; min-width:38px; text-align:right; color:var(--ice) }
+#clicks { border-top:1px solid var(--stroke); padding-top:8px; justify-content:space-between }
+#clicks i { width:36px; height:21px; padding:3px; border-radius:20px; background:#647187 }
+#clicks i::before { content:""; display:block; width:15px; height:15px; background:white; border-radius:50%; transition:transform .22s }
+#clicks[aria-pressed=true] i { background:var(--ice) }
+#clicks[aria-pressed=true] i::before { transform:translateX(15px); background:var(--bg) }
+#audio-status:empty { display:none }
+@media (max-width:1320px) and (min-width:1061px) {
+  .actions { gap:7px }
+  nav { gap:1.3vw }
+  #mixer span:last-child { display:none }
+  #mixer { width:36px; padding:0 }
+}
+@media (max-width:1160px) and (min-width:1061px) {
+  .download span { display:none }
+  .download::after { content:"CV" }
+}
+@media (min-width:761px) and (max-width:1060px) {
+  .cartridges { bottom:-24% }
+  .lead { max-width:39vw }
+  .city { background-size:112% 100%; background-position:44% bottom }
+}
+@media (min-width:761px) and (max-width:910px) {
+  .cartridges { bottom:-30% }
+  .studio { margin-top:-55px }
+}
+@media (max-width:760px) {
+  .bio h1 { font-size:clamp(31px,10.1vw,60px); margin:6px 0 2px }
+  .lead { max-width:100% }
+  .city { height:min(104vw,528px); background-size:174% 100%; background-position:98% bottom; mask-image:linear-gradient(transparent,#000 18%) }
+  .portfolio .hero .city::before { background:linear-gradient(180deg,#060d20aa,transparent 56%) }
+  [data-scene=day] .portfolio .hero .city::before { background:linear-gradient(#f5f7ffa6,transparent 56%) }
+  .hero-grid { gap:clamp(60px,18vw,99px) }
+  .night-sky { display:block }
+  [data-scene=day] .hero .meta .location { color:#252d52 }
+  .actions { gap:8px }
+}
+@media (max-width:625px) {
+  #mixer span:last-child { display:none }
+  #mixer { width:32px; padding:0; border:0; background:none }
+  #mix { position:fixed; inset:calc(var(--header) + 6px) 4vw auto auto }
+  .actions { gap:5px }
+}
+@media (max-width:450px) {
+  .brand { font-size:16px }
+  .brand img { width:24px; margin-right:5px }
+  .download::after { display:none }
+  .download { padding:0 7px }
+  .actions { gap:3px }
+}
+@media (max-width:390px) {
+  .brand img { width:21px; margin-right:4px }
+  .actions { gap:2px }
+  .topbar .lang button { width:30px; min-width:30px; padding:0 }
+  .topbar .lang button { justify-content:center }
+}
+@media (max-width:365px) {
+  .brand img { display:none }
+}
+@media (max-width:345px) {
+  .brand { font-size:14px }
+  .download { padding:0 4px }
+  #theme, #mixer { width:28px }
+  .bar { gap:2px }
+}
+

@@ -1,0 +1,667 @@
+{
+  "version": 3,
+  "pass": 90,
+  "marks": [
+    25,
+    20,
+    10,
+    0
+  ],
+  "types": {
+    "identity": {
+      "criteria": [
+        {
+          "name": {
+            "en": "Appearance",
+            "vi": "Ngoại hình"
+          },
+          "levels": [
+            {
+              "en": "All features match",
+              "vi": "Mọi đặc điểm đều khớp"
+            },
+            {
+              "en": "Appearance differs",
+              "vi": "Ngoại hình khác"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Wrist code",
+            "vi": "Mã vòng tay"
+          },
+          "levels": [
+            {
+              "en": "All ten digits match",
+              "vi": "Khớp cả 10 chữ số"
+            },
+            {
+              "en": "One digit differs",
+              "vi": "Lệch một chữ số"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Official seal",
+            "vi": "Dấu xác thực"
+          },
+          "levels": [
+            {
+              "en": "Intact skull seal",
+              "vi": "Dấu đầu lâu nguyên vẹn"
+            },
+            {
+              "en": "Faded seal",
+              "vi": "Dấu mờ"
+            },
+            {
+              "en": "Wrong emblem",
+              "vi": "Sai biểu tượng"
+            },
+            {
+              "en": "Missing seal",
+              "vi": "Không có dấu"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Fingerprint",
+            "vi": "Vân tay"
+          },
+          "levels": [
+            {
+              "en": "All ridges match",
+              "vi": "Trùng từng đường vân"
+            },
+            {
+              "en": "One ridge differs",
+              "vi": "Khác một nét vân"
+            }
+          ]
+        }
+      ],
+      "art": "review_identity",
+      "pass": 100,
+      "version": 3
+    },
+    "limbs": {
+      "criteria": [
+        {
+          "name": {
+            "en": "Grip force",
+            "vi": "Lực bóp"
+          },
+          "unit": "%",
+          "ranges": [
+            [
+              90,
+              100
+            ],
+            [
+              75,
+              89
+            ],
+            [
+              40,
+              74
+            ],
+            [
+              0,
+              39
+            ]
+          ],
+          "hint": {
+            "en": "Read the peak on the dial as the hand closes. Higher is better.",
+            "vi": "Đọc lực cực đại trên đồng hồ khi bàn tay khép. Chỉ số càng cao càng tốt."
+          },
+          "levels": [
+            {
+              "en": "90–100%",
+              "vi": "90–100%"
+            },
+            {
+              "en": "75–89%",
+              "vi": "75–89%"
+            },
+            {
+              "en": "40–74%",
+              "vi": "40–74%"
+            },
+            {
+              "en": "0–39%",
+              "vi": "0–39%"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Step sequence",
+            "vi": "Nhịp bước"
+          },
+          "unit": "/6",
+          "ranges": [
+            [
+              6,
+              6
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "hint": {
+            "en": "Follow the six footprints in order. Count prints inside the dashed targets.",
+            "vi": "Theo thứ tự sáu bước chân. Đếm dấu giày nằm trong các ô nét đứt."
+          },
+          "levels": [
+            {
+              "en": "6/6",
+              "vi": "6/6"
+            },
+            {
+              "en": "5/6",
+              "vi": "5/6"
+            },
+            {
+              "en": "2–4/6",
+              "vi": "2–4/6"
+            },
+            {
+              "en": "0–1/6",
+              "vi": "0–1/6"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Reach error",
+            "vi": "Độ lệch tay"
+          },
+          "unit": "cm",
+          "ranges": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              10,
+              16
+            ]
+          ],
+          "hint": {
+            "en": "Measure the distance from the fingertip to the centre of the target.",
+            "vi": "Đo khoảng cách từ đầu ngón tay tới tâm đích. Càng gần tâm càng tốt."
+          },
+          "levels": [
+            {
+              "en": "0–2cm",
+              "vi": "0–2cm"
+            },
+            {
+              "en": "3–5cm",
+              "vi": "3–5cm"
+            },
+            {
+              "en": "6–9cm",
+              "vi": "6–9cm"
+            },
+            {
+              "en": "10–16cm",
+              "vi": "10–16cm"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Balance",
+            "vi": "Giữ thăng bằng"
+          },
+          "unit": "cm",
+          "ranges": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              12,
+              20
+            ]
+          ],
+          "hint": {
+            "en": "Check how far the pressure trace strays from the centre line at its widest point.",
+            "vi": "Tìm đoạn đường đo lệch xa nhất khỏi trục giữa hai bàn chân. Độ lệch càng nhỏ càng tốt."
+          },
+          "levels": [
+            {
+              "en": "0–3cm",
+              "vi": "0–3cm"
+            },
+            {
+              "en": "4–6cm",
+              "vi": "4–6cm"
+            },
+            {
+              "en": "7–11cm",
+              "vi": "7–11cm"
+            },
+            {
+              "en": "12–20cm",
+              "vi": "12–20cm"
+            }
+          ]
+        }
+      ]
+    },
+    "retina": {
+      "criteria": [
+        {
+          "name": {
+            "en": "Pupil reflex",
+            "vi": "Co đồng tử"
+          },
+          "unit": "%",
+          "ranges": [
+            [
+              50,
+              75
+            ],
+            [
+              35,
+              49
+            ],
+            [
+              10,
+              34
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "hint": {
+            "en": "Compare pupil diameter to the dotted outline before the flash. Read the percentage decrease.",
+            "vi": "So đường kính đồng tử với vòng chấm trước khi chiếu sáng. Đọc tỉ lệ co lại."
+          },
+          "levels": [
+            {
+              "en": "50–75%",
+              "vi": "50–75%"
+            },
+            {
+              "en": "35–49%",
+              "vi": "35–49%"
+            },
+            {
+              "en": "10–34%",
+              "vi": "10–34%"
+            },
+            {
+              "en": "0–9%",
+              "vi": "0–9%"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Tracking delay",
+            "vi": "Độ trễ bám"
+          },
+          "unit": "ms",
+          "ranges": [
+            [
+              0,
+              100
+            ],
+            [
+              101,
+              180
+            ],
+            [
+              181,
+              350
+            ],
+            [
+              351,
+              600
+            ]
+          ],
+          "hint": {
+            "en": "The hollow target leads. The solid dot follows the gaze. Shorter delays score higher.",
+            "vi": "Vòng rỗng là đích, chấm đặc là điểm nhìn. Độ trễ giữa hai dấu càng nhỏ càng tốt."
+          },
+          "levels": [
+            {
+              "en": "0–100ms",
+              "vi": "0–100ms"
+            },
+            {
+              "en": "101–180ms",
+              "vi": "101–180ms"
+            },
+            {
+              "en": "181–350ms",
+              "vi": "181–350ms"
+            },
+            {
+              "en": "351–600ms",
+              "vi": "351–600ms"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Symbol recall",
+            "vi": "Nhớ ký hiệu"
+          },
+          "unit": "/4",
+          "ranges": [
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "hint": {
+            "en": "Compare the four symbols left to right. Count only correct symbols in the same position.",
+            "vi": "Đối chiếu từng ký hiệu từ trái sang phải. Chỉ tính ký hiệu đúng cả hình lẫn vị trí."
+          },
+          "levels": [
+            {
+              "en": "4/4",
+              "vi": "4/4"
+            },
+            {
+              "en": "3/4",
+              "vi": "3/4"
+            },
+            {
+              "en": "1–2/4",
+              "vi": "1–2/4"
+            },
+            {
+              "en": "0/4",
+              "vi": "0/4"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Eye alignment",
+            "vi": "Độ lệch mắt"
+          },
+          "unit": "°",
+          "ranges": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              15
+            ]
+          ],
+          "hint": {
+            "en": "Compare both pupils to their crosshairs. Read the larger angular error.",
+            "vi": "So hai đồng tử với tâm ngắm của từng mắt. Đọc góc lệch lớn hơn."
+          },
+          "levels": [
+            {
+              "en": "0–1°",
+              "vi": "0–1°"
+            },
+            {
+              "en": "2–4°",
+              "vi": "2–4°"
+            },
+            {
+              "en": "5–8°",
+              "vi": "5–8°"
+            },
+            {
+              "en": "9–15°",
+              "vi": "9–15°"
+            }
+          ]
+        }
+      ]
+    },
+    "scan": {
+      "criteria": [
+        {
+          "name": {
+            "en": "Lung branches",
+            "vi": "Nhánh phổi"
+          },
+          "unit": "/6",
+          "ranges": [
+            [
+              6,
+              6
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "hint": {
+            "en": "Follow the two airways. Count the bright tips that fill across both lungs.",
+            "vi": "Lần theo hai đường khí. Đếm tổng số đầu nhánh sáng ở cả hai bên phổi."
+          },
+          "levels": [
+            {
+              "en": "6/6",
+              "vi": "6/6"
+            },
+            {
+              "en": "5/6",
+              "vi": "5/6"
+            },
+            {
+              "en": "2–4/6",
+              "vi": "2–4/6"
+            },
+            {
+              "en": "0–1/6",
+              "vi": "0–1/6"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Liver uptake",
+            "vi": "Hấp thu ở gan"
+          },
+          "unit": "%",
+          "ranges": [
+            [
+              90,
+              100
+            ],
+            [
+              75,
+              89
+            ],
+            [
+              40,
+              74
+            ],
+            [
+              0,
+              39
+            ]
+          ],
+          "hint": {
+            "en": "Compare the filled region with the whole liver. Read the final percentage on the scale.",
+            "vi": "So vùng đã sáng với toàn bộ gan. Đọc tỉ lệ cuối trên thước đo."
+          },
+          "levels": [
+            {
+              "en": "90–100%",
+              "vi": "90–100%"
+            },
+            {
+              "en": "75–89%",
+              "vi": "75–89%"
+            },
+            {
+              "en": "40–74%",
+              "vi": "40–74%"
+            },
+            {
+              "en": "0–39%",
+              "vi": "0–39%"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Heart trace",
+            "vi": "Xung tim"
+          },
+          "unit": "/6",
+          "ranges": [
+            [
+              6,
+              6
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "hint": {
+            "en": "Count tall peaks in the six time slots. A flat segment contributes no pulse.",
+            "vi": "Đếm đỉnh nhọn trong sáu ô thời gian. Đoạn nằm ngang không tính là một xung."
+          },
+          "levels": [
+            {
+              "en": "6/6",
+              "vi": "6/6"
+            },
+            {
+              "en": "5/6",
+              "vi": "5/6"
+            },
+            {
+              "en": "2–4/6",
+              "vi": "2–4/6"
+            },
+            {
+              "en": "0–1/6",
+              "vi": "0–1/6"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Kidney flow",
+            "vi": "Dòng lọc thận"
+          },
+          "unit": "/6",
+          "ranges": [
+            [
+              6,
+              6
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "hint": {
+            "en": "Count the filled drops below both kidneys. Hollow drops are empty.",
+            "vi": "Đếm tổng số giọt đầy dưới hai quả thận. Bỏ qua giọt rỗng."
+          },
+          "levels": [
+            {
+              "en": "6/6",
+              "vi": "6/6"
+            },
+            {
+              "en": "5/6",
+              "vi": "5/6"
+            },
+            {
+              "en": "2–4/6",
+              "vi": "2–4/6"
+            },
+            {
+              "en": "0–1/6",
+              "vi": "0–1/6"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

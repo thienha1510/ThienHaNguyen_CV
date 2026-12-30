@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b18">
+  <title>Game · Thien Ha Nguyen</title>
+  <link rel="icon" href="../assets/gamepad.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="player.css">
+  <script defer src="player.js"></script>
+</head>
+<body class="player">
+  <header>
+    <a href="../index.html#projects" id="back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+      <span data-vi="Dự án">Portfolio</span>
+    </a>
+    <div class="game-name">
+      <h1><img src="../assets/gamepad.svg" width="29" height="22" alt=""><span id="title">ThienHa.dev</span></h1>
+      <small data-vi="Đang phát triển">In development</small>
+    </div>
+    <div class="controls">
+      <label for="quality" data-vi="Chất lượng hình ảnh">Graphics quality</label>
+      <select id="quality" hidden>
+        <option value="smooth" data-vi="Mượt">Performance</option>
+        <option value="balanced" selected data-vi="Cân bằng">Balanced</option>
+        <option value="native" data-vi="Gốc">Native</option>
+      </select>
+      <button id="full" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        <span data-vi="Toàn màn hình">Fullscreen</span>
+      </button>
+    </div>
+  </header>
+  <main id="stage">
+    <div id="message" role="status">
+      <p data-vi="Đang tải game…">Loading game…</p>
+      <button hidden id="retry" class="button primary" data-vi="Thử lại">Try again</button>
+    </div>
+    <iframe hidden id="game" title="Game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+    <div id="rotate" data-vi="Xoay ngang thiết bị để chơi game.">Rotate your device to landscape to play.</div>
+  </main>
+</body>
+</html>

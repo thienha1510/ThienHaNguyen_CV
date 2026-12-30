@@ -1,0 +1,11 @@
+# Local presentation exports, outside the website
+/ThienHa-Portfolio.zip
+/Portfolio-UI.mp4
+/Saigon-Afterglow.wav
+/preview.png
+/*-preview.png
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
