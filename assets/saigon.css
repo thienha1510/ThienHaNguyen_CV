@@ -16,8 +16,8 @@ main::before {
 }
 nav a[aria-current],.brand span,.location svg { color:var(--ice) }
 nav a::after,.progress { background:linear-gradient(90deg,#4aeaff,#9981ff); box-shadow:0 0 15px #69ddff6b }
-.download { background:#13305570; border-color:#6ec6ff70; color:#d6f5ff }
-.download:hover { background:#15456b }
+.cv-link { background:#13305570; border-color:#6ec6ff70; color:#d6f5ff }
+.cv-link:hover { background:#15456b }
 html:not([data-scene=day]) .topbar .lang button[aria-pressed=true] { background:#73caff2e; color:#c6faff }
 .actions { gap:10px }
 .hero { background:#050b1b }
@@ -36,7 +36,7 @@ html:not([data-scene=day]) .topbar .lang button[aria-pressed=true] { background:
 .cursor { background:#83eeff; box-shadow:0 0 16px #82ecffa6 }
 .lead { max-width:min(36vw,525px); color:#dee8fc; text-shadow:0 1px 6px #02091e }
 [data-scene=day] .lead { text-shadow:0 1px 6px white }
-.cta .button,.download { border-radius:10px }
+.cta .button,.cv-link { border-radius:10px }
 html:not([data-scene=day]) :is(.portfolio .primary,#projects .play-now,#gallery-play) {
   color:#061528; border-color:#a9f8ff80; background:linear-gradient(112deg,#67f3fb,#83ceff 64%,#aaacff);
   box-shadow:0 2px 0 #3177a9,0 6px 28px #21c4f93d,inset 0 1px 1px #d6ffff90;
@@ -168,8 +168,8 @@ html:not([data-scene=day]) :is(#gallery,#about) { background:#0c172e; border-col
   #mixer { width:36px; padding:0 }
 }
 @media (max-width:1160px) and (min-width:1061px) {
-  .download span { display:none }
-  .download::after { content:"CV" }
+  .cv-link span { display:none }
+  .cv-link::after { content:"CV" }
 }
 @media (min-width:761px) and (max-width:1060px) {
   .cartridges { bottom:-24% }
@@ -200,8 +200,9 @@ html:not([data-scene=day]) :is(#gallery,#about) { background:#0c172e; border-col
 @media (max-width:450px) {
   .brand { font-size:16px }
   .brand img { width:24px; margin-right:5px }
-  .download::after { display:none }
-  .download { padding:0 7px }
+  .cv-link svg { display:none }
+  .cv-link::after { display:inline; content:"CV" }
+  .cv-link { padding:0 7px }
   .actions { gap:3px }
 }
 @media (max-width:390px) {
@@ -215,7 +216,7 @@ html:not([data-scene=day]) :is(#gallery,#about) { background:#0c172e; border-col
 }
 @media (max-width:345px) {
   .brand { font-size:14px }
-  .download { padding:0 4px }
+  .cv-link { padding:0 4px }
   #theme, #mixer { width:28px }
   .bar { gap:2px }
 }

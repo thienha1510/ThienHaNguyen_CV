@@ -23,8 +23,8 @@ nav a::after { left:14%; right:14%; bottom:1px; box-shadow:0 0 12px #bd96ff80 }
 #theme:hover { background:#fff2ca12; border-color:#f7d09a69 }
 .topbar .lang { padding:3px; background:#ffffff06; border:1px solid #cdbeff21 }
 .lang button[aria-pressed=true] { color:#f1eaff; background:#ac8aff35 }
-.download { color:#f0eaff; background:linear-gradient(110deg,#7560bd33,#58459738); border-color:#b8a2ff6e }
-.download:hover { background:#493773; border-color:#dac7ff }
+.cv-link { color:#f0eaff; background:linear-gradient(110deg,#7560bd33,#58459738); border-color:#b8a2ff6e }
+.cv-link:hover { background:#493773; border-color:#dac7ff }
 .hero { background:#10112b; border:0 }
 .hero::before { display:none }
 .hero-grid { padding-block:clamp(64px,5.6vw,93px) clamp(90px,7vw,124px); min-height:clamp(573px,43vw,710px) }
@@ -139,7 +139,7 @@ h1 { font-size:clamp(49px,5.32vw,78px); letter-spacing:-.058em; margin-block:8px
 }
 @media(max-width:1120px) {
   nav { font-size:13px; gap:13px }
-  .download { padding-inline:12px }
+  .cv-link { padding-inline:12px }
   .brand { font-size:20px }
   .hero-grid { min-height:500px }
 }
@@ -197,7 +197,7 @@ h1 { font-size:clamp(49px,5.32vw,78px); letter-spacing:-.058em; margin-block:8px
   .topbar .lang { padding:2px }
   .brand { font-size:17px }
   .brand img { width:26px; margin-right:6px }
-  .download { padding-inline:8px }
+  .cv-link { padding-inline:8px }
   #theme { border-color:transparent; background:none; width:32px; height:32px }
   .cartridges { padding:6px 8px 6px 6px; bottom:-24%; border-radius:14px }
 }
@@ -205,7 +205,7 @@ h1 { font-size:clamp(49px,5.32vw,78px); letter-spacing:-.058em; margin-block:8px
   .actions { gap:5px }
   .brand { font-size:16px }
   .brand img { width:24px }
-  .download::after { display:none }
+  .cv-link::after { display:none }
   .meta { gap:7px }
   .meta .location { font-size:12px; padding-left:9px }
   .cta .button { font-size:13px; padding-inline:9px }
@@ -245,11 +245,11 @@ html[data-scene=day] { color-scheme:light; background:#f5f6ff }
 [data-scene=day] .topbar .lang { border-color:#c7cae6; background:#eeeffa }
 [data-scene=day] .lang button { color:#555e7b }
 [data-scene=day] .lang button[aria-pressed=true] { background:#fff; color:#5425b9; box-shadow:0 1px 3px #3d3c8c40 }
-[data-scene=day] .download,[data-scene=day] .hero .cta .outline {
+[data-scene=day] .cv-link,[data-scene=day] .hero .cta .outline {
   color:#402886; background:#fff9; border-color:#b1a3dd; box-shadow:0 3px 8px #6672b20e;
 }
 [data-scene=day] .cta .outline svg { color:#613daf }
-[data-scene=day] .download:hover,[data-scene=day] .hero .cta .outline:hover { background:white; border-color:#8463d8 }
+[data-scene=day] .cv-link:hover,[data-scene=day] .hero .cta .outline:hover { background:white; border-color:#8463d8 }
 [data-scene=day] .progress { background:linear-gradient(90deg,#7041d5,#bb65ea,#ed659f) }
 [data-scene=day] .hero { background:#f2f5ff }
 [data-scene=day] .city { background-image:url(saigon-day.webp); background-color:#d0eaff }

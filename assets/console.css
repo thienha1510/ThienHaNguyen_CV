@@ -25,7 +25,7 @@ nav a::after { left: 25%; right: 25%; box-shadow: none; background: var(--accent
 .lang { padding: 0; border: 0; background: none; gap: 0 }
 .lang button { font-size: 13px; color: #a5a4b5 }
 .lang button[aria-pressed=true] { color: #cabaff; box-shadow: none; background: #b197ff21 }
-.download { background: #1b1929; border: 1px solid #83729999; color: #e3dcff; font-size: 14px; padding: 0 18px; border-radius: 12px }
+.cv-link { background: #1b1929; border: 1px solid #83729999; color: #e3dcff; font-size: 14px; padding: 0 18px; border-radius: 12px }
 .progress { background: linear-gradient(90deg,#9b79ff,#d4bbff) }
 .hero {
   position: relative; overflow: hidden; isolation: isolate;
@@ -291,7 +291,7 @@ footer { background:linear-gradient(var(--bg),#171637 68%,#080b1a 88%) }
 @media(max-width:760px) {
   .brand { font-size:20px }
   .brand img { width:30px }
-  .download { font-size:13px; padding:0 10px; height:36px }
+  .cv-link { font-size:13px; padding:0 10px; height:36px }
   .hero { background:radial-gradient(ellipse 80% 42% at 51% 73%,#382666,transparent),#10101b }
   .hero::before { mask-image:linear-gradient(transparent 30%,#000) }
   .hero-grid { display:flex; flex-direction:column; padding:36px 0 29px; gap:37px }
