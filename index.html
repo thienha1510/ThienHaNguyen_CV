@@ -18,10 +18,10 @@
   <link rel="stylesheet" href="assets/orbit.css">
   <link rel="stylesheet" href="assets/skyline.css">
   <link rel="stylesheet" href="assets/saigon.css?v=3">
-  <link rel="stylesheet" href="assets/sections.css">
+  <link rel="stylesheet" href="assets/sections.css?v=work2">
   <script src="assets/sound.js?v=3" defer></script>
-  <script src="script.js" defer></script>
-  <script src="assets/orbit.js" defer></script>
+  <script src="script.js?v=work2" defer></script>
+  <script src="assets/orbit.js?v=work2" defer></script>
 </head>
 <body class="portfolio">
   <a class="skip" href="#experience" data-vi="Đến phần kinh nghiệm làm việc">Skip to work experience</a>
@@ -208,36 +208,101 @@
     </section>
 
     <section class="wrap section" id="experience">
-      <div class="career-heading">
+      <div class="section-head">
         <h2><span class="pixel" data-icon="case"></span><span data-vi="Kinh nghiệm làm việc">Work experience</span></h2>
-        <div class="studio-scene" aria-hidden="true">
-          <img width="940" height="940" src="assets/saigon-studio.webp" alt="" loading="lazy">
-          <i class="beacon-light"></i><i class="lantern"></i><i class="shooting-star"></i>
-        </div>
+        <span class="trace" aria-hidden="true"></span>
+        <button class="job-toggle" type="button" hidden aria-controls="work-history" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8l6-5 6 5M6 16l6 5 6-5"/></svg>
+          <span data-vi="Mở tất cả">Expand all</span><span data-vi="Thu gọn">Collapse all</span>
+        </button>
       </div>
-      <div class="timeline">
-        <article>
-          <div class="date">06/2025 – <span data-vi="Hiện tại">Present</span></div>
-          <div><span class="job-icon" aria-hidden="true"><svg><use href="#controller"/></svg></span><h3>Game Developer</h3><strong>VNGGames · FGS</strong>
-            <ul>
-              <li><b data-vi="Phát triển game bằng Cocos và Unity,">Developing games with Cocos and Unity,</b> <span data-vi="sử dụng công cụ AI để hỗ trợ bản địa hóa văn bản trong game từ tiếng Trung sang tiếng Việt và tiếng Anh.">leveraging AI tools to assist with localizing in-game Chinese text into Vietnamese and English.</span></li>
-              <li><b data-vi="Phát triển game native cho Android, iOS và mini game TikTok,">Developing native Android/iOS games and TikTok mini games,</b> <span data-vi="từ khâu lập trình, tối ưu hiệu năng đến phát hành trên từng nền tảng.">from implementation and optimization to publishing on each platform.</span></li>
-              <li><b data-vi="Sửa lỗi văn bản, lối chơi và logic trong game">Fixing in-game text, gameplay, and logic issues</b> <span data-vi="để game hoạt động đúng và phù hợp với văn hóa của người chơi Việt Nam và quốc tế.">to ensure the games are culturally and functionally suitable for Vietnamese/Global players.</span></li>
-              <li><b data-vi="Sử dụng AI và các công cụ tự động hóa">Using AI and automation tools</b> <span data-vi="để đẩy nhanh công việc phát triển hằng ngày và xây dựng game hoàn chỉnh từ khâu thiết kế, lập trình, kiểm thử đến phát hành.">to support/speed up daily development tasks, and to build complete games from scratch to release (design, coding, testing)</span></li>
-              <li><b data-vi="Sử dụng TCSAS">Using TCSAS</b> <span data-vi="để triển khai game Unity và Cocos lên các container trên Tencent Cloud.">to deploy Unity/Cocos games to Tencent Cloud containers.</span></li>
-            </ul>
+      <div class="work-layout">
+        <div class="career-heading">
+          <div class="studio-scene">
+            <div class="studio-view" aria-hidden="true">
+              <img width="940" height="940" src="assets/saigon-studio.webp" alt="" loading="lazy">
+              <svg class="studio-fx" viewBox="0 0 940 940" fill="none">
+                <g fill="#eaffff" stroke="none">
+                  <path class="spark-point" d="M374 17l3 12 11 3-11 2-3 12-3-12-11-2 11-3z"/>
+                  <path class="spark-point" d="M470 37l3 13 12 3-12 3-3 13-3-13-12-3 12-3z"/>
+                  <path class="spark-point" d="M690 53l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"/>
+                </g>
+                <g class="studio-lights" stroke="#fff2b3" stroke-width="5" stroke-dasharray="3 32 7 41 2 17">
+                  <path d="M207 315L625 304 888 326"/>
+                  <path d="M888 369L613 338 436 323"/>
+                </g>
+                <g class="studio-water" stroke="#9efbff" stroke-width="4" stroke-dasharray="4 12 13 24">
+                  <path d="M738 543v89m6-87v82m-61-46v34"/>
+                </g>
+                <path class="studio-code" d="M365 570h37m-84 14h46m-28 12h52" stroke="#83fff8" stroke-width="5"/>
+                <path class="studio-cursor" d="M364 618v8" stroke="#ffdefb" stroke-width="5"/>
+                <g fill="#f7feff" stroke="none" class="sleep-pixels">
+                  <path d="M0 0h18v6h-6v6H6v6h12v6H0v-9h6V9h6V6H0z"/>
+                  <path d="M0 0h18v6h-6v6H6v6h12v6H0v-9h6V9h6V6H0z"/>
+                </g>
+              </svg>
+              <i class="beacon-light"></i><i class="lantern"></i><i class="shooting-star"></i>
+            </div>
+            <div class="studio-info">
+              <svg aria-hidden="true"><use href="#pin"/></svg><span data-vi="TP. Hồ Chí Minh">Ho Chi Minh City</span>
+              <time></time>
+            </div>
           </div>
-        </article>
-        <article>
-          <div class="date">02/2022 – 12/2024</div>
-          <div><span class="job-icon" aria-hidden="true"><svg><use href="#classroom"/></svg></span><h3 data-vi="Giảng viên thỉnh giảng">Guest Lecturer</h3><strong data-vi="Cao đẳng Bình Minh Sài Gòn">Binh Minh Sai Gon College</strong>
-          <p data-vi="Giảng dạy lập trình, kỹ năng sử dụng máy tính và tin học văn phòng cơ bản cho sinh viên.">Teaching programming and basic computer/office skills to students.</p></div>
-        </article>
-        <article>
-          <div class="date">02/2022 – 05/2022</div>
-          <div><span class="job-icon" aria-hidden="true"><svg><use href="#code"/></svg></span><h3 data-vi="Thực tập sinh">Intern</h3><strong>Nextcom Technology</strong>
-          <p data-vi="Nghiên cứu và phát triển các thuật toán nhận diện khuôn mặt, tích hợp các thuật toán này vào hệ thống camera giám sát.">Researching and developing facial recognition algorithms, and integrating them with surveillance camera systems.</p></div>
-        </article>
+        </div>
+        <div class="timeline" id="work-history">
+          <article>
+            <div class="work-entry">
+              <details open>
+                <summary>
+                  <span class="job-icon" aria-hidden="true"><svg><use href="#controller"/></svg></span>
+                  <h3><span>Game Developer</span><strong>VNGGames · FGS</strong></h3>
+                  <span class="date">06/2025 – <span data-vi="Hiện tại">Present</span></span>
+                  <svg class="disclose" aria-hidden="true"><use href="#next"/></svg>
+                </summary>
+                <div class="job-info">
+                  <ul>
+                    <li><b data-vi="Phát triển game bằng Cocos và Unity,">Developing games with Cocos and Unity,</b> <span data-vi="sử dụng công cụ AI để hỗ trợ bản địa hóa văn bản trong game từ tiếng Trung sang tiếng Việt và tiếng Anh.">leveraging AI tools to assist with localizing in-game Chinese text into Vietnamese and English.</span></li>
+                    <li><b data-vi="Phát triển game native cho Android, iOS và mini game TikTok,">Developing native Android/iOS games and TikTok mini games,</b> <span data-vi="từ khâu lập trình, tối ưu hiệu năng đến phát hành trên từng nền tảng.">from implementation and optimization to publishing on each platform.</span></li>
+                    <li><b data-vi="Sửa lỗi văn bản, lối chơi và logic trong game">Fixing in-game text, gameplay, and logic issues</b> <span data-vi="để game hoạt động đúng và phù hợp với văn hóa của người chơi Việt Nam và quốc tế.">to ensure the games are culturally and functionally suitable for Vietnamese/Global players.</span></li>
+                    <li><b data-vi="Sử dụng AI và các công cụ tự động hóa">Using AI and automation tools</b> <span data-vi="để đẩy nhanh công việc phát triển hằng ngày và xây dựng game hoàn chỉnh từ khâu thiết kế, lập trình, kiểm thử đến phát hành.">to support/speed up daily development tasks, and to build complete games from scratch to release (design, coding, testing)</span></li>
+                    <li><b data-vi="Sử dụng TCSAS">Using TCSAS</b> <span data-vi="để triển khai game Unity và Cocos lên các container trên Tencent Cloud.">to deploy Unity/Cocos games to Tencent Cloud containers.</span></li>
+                  </ul>
+
+                </div>
+              </details>
+            </div>
+          </article>
+          <article>
+            <div class="work-entry">
+              <details>
+                <summary>
+                  <span class="job-icon" aria-hidden="true"><svg><use href="#classroom"/></svg></span>
+                  <h3><span data-vi="Giảng viên thỉnh giảng">Guest Lecturer</span><strong data-vi="Cao đẳng Bình Minh Sài Gòn">Binh Minh Sai Gon College</strong></h3>
+                  <span class="date">02/2022 – 12/2024</span>
+                  <svg class="disclose" aria-hidden="true"><use href="#next"/></svg>
+                </summary>
+                <div class="job-info">
+                  <p data-vi="Giảng dạy lập trình, kỹ năng sử dụng máy tính và tin học văn phòng cơ bản cho sinh viên.">Teaching programming and basic computer/office skills to students.</p>
+                </div>
+              </details>
+            </div>
+          </article>
+          <article>
+            <div class="work-entry">
+              <details>
+                <summary>
+                  <span class="job-icon" aria-hidden="true"><svg><use href="#code"/></svg></span>
+                  <h3><span data-vi="Thực tập sinh">Intern</span><strong>Nextcom Technology</strong></h3>
+                  <span class="date">02/2022 – 05/2022</span>
+                  <svg class="disclose" aria-hidden="true"><use href="#next"/></svg>
+                </summary>
+                <div class="job-info">
+                  <p data-vi="Nghiên cứu và phát triển các thuật toán nhận diện khuôn mặt, tích hợp các thuật toán này vào hệ thống camera giám sát.">Researching and developing facial recognition algorithms, and integrating them with surveillance camera systems.</p>
+                </div>
+              </details>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -248,28 +313,58 @@
       <div class="skills-grid">
         <article>
           <div class="hologram" aria-hidden="true">
-            <i class="circuit"></i>
-            <div class="projector"><i></i></div>
-            <span class="collectible"></span>
-            <i class="nova"></i><i class="nova"></i>
+            <div class="world">
+              <i class="landscape"></i>
+              <i class="ambient"></i><i class="ambient"></i><i class="ambient"></i>
+              <div class="projector"><i></i></div>
+              <span class="collectible"></span>
+              <i class="nova"></i><i class="nova"></i>
+            </div>
           </div>
-          <h3 data-vi="Phát triển game">Game development</h3><div class="tags"><span>Unity</span><span>Cocos</span><span>Android / iOS</span><span>TikTok Mini Games</span><span data-vi="Bản địa hóa">Localization</span></div></article>
+          <h3 data-vi="Phát triển game">Game development</h3>
+          <div class="tags"><span>Unity</span><span>Cocos</span><span>Android / iOS</span><span>TikTok Mini Games</span><span data-vi="Bản địa hóa">Localization</span></div>
+          <button class="skill-demo" data-project="the-dead-keep-coming" type="button" aria-haspopup="dialog">
+            <img src="assets/games/the-dead-keep-coming.webp" width="68" height="42" alt="" loading="lazy">
+            <span><small data-vi="Xem dự án">Preview project</small>The Dead Keep Coming</span>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </button>
+        </article>
         <article>
           <div class="hologram" aria-hidden="true">
-            <i class="circuit"></i>
-            <div class="projector"><i></i></div>
-            <span class="collectible"></span>
-            <i class="nova"></i><i class="nova"></i>
+            <div class="world">
+              <i class="landscape"></i>
+              <i class="ambient"></i><i class="ambient"></i><i class="ambient"></i>
+              <div class="projector"><i></i></div>
+              <span class="collectible"></span>
+              <i class="nova"></i><i class="nova"></i>
+            </div>
           </div>
-          <h3 data-vi="Lập trình &amp; triển khai">Programming & deployment</h3><div class="tags"><span>C#</span><span>JavaScript</span><span>TypeScript</span><span>Tencent Cloud</span><span>TCSAS</span></div></article>
+          <h3 data-vi="Lập trình &amp; triển khai">Programming & deployment</h3>
+          <div class="tags"><span>C#</span><span>JavaScript</span><span>TypeScript</span><span>Tencent Cloud</span><span>TCSAS</span></div>
+          <button class="skill-demo" data-project="last-stand" type="button" aria-haspopup="dialog">
+            <img src="assets/games/last-stand.webp" width="68" height="42" alt="" loading="lazy">
+            <span><small data-vi="Xem dự án">Preview project</small>Last Stand</span>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </button>
+        </article>
         <article>
           <div class="hologram" aria-hidden="true">
-            <i class="circuit"></i>
-            <div class="projector"><i></i></div>
-            <span class="collectible"></span>
-            <i class="nova"></i><i class="nova"></i>
+            <div class="world">
+              <i class="landscape"></i>
+              <i class="ambient"></i><i class="ambient"></i><i class="ambient"></i>
+              <div class="projector"><i></i></div>
+              <span class="collectible"></span>
+              <i class="nova"></i><i class="nova"></i>
+            </div>
           </div>
-          <h3 data-vi="AI &amp; tự động hóa">AI & automation</h3><div class="tags"><span data-vi="Nghiên cứu với AI">AI-assisted research</span><span data-vi="Lập trình với AI">AI-assisted coding</span><span data-vi="Tự động hóa quy trình">Workflow automation</span></div></article>
+          <h3 data-vi="AI &amp; tự động hóa">AI & automation</h3>
+          <div class="tags"><span data-vi="Nghiên cứu với AI">AI-assisted research</span><span data-vi="Lập trình với AI">AI-assisted coding</span><span data-vi="Tự động hóa quy trình">Workflow automation</span></div>
+          <button class="skill-demo" data-project="tomorrow-is-something" type="button" aria-haspopup="dialog">
+            <img src="assets/games/tomorrow-is-something.webp" width="68" height="42" alt="" loading="lazy">
+            <span><small data-vi="Xem dự án">Preview project</small>Tomorrow Is Something</span>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </button>
+        </article>
       </div>
 
     </section>

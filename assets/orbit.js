@@ -33,6 +33,20 @@
   // The line stops at the last job, even when a translation wraps differently.
   const rail = document.querySelector('#experience .timeline');
   const lastJob = rail.lastElementChild;
+  const entries = [...rail.querySelectorAll('details')];
+  const expand = document.querySelector('.job-toggle');
+  const allOpen = () => entries.every(job => job.open);
+  function updateJobs() {
+    expand.setAttribute('aria-expanded', allOpen());
+    requestRail();
+  }
+  entries.forEach(job => job.addEventListener('toggle', updateJobs));
+  expand.addEventListener('click', () => {
+    const open = !allOpen();
+    entries.forEach(job => { job.open = open; });
+    updateJobs();
+  });
+  expand.hidden = false;
   const beacon = document.createElement('i');
   beacon.className = 'navigator';
   beacon.setAttribute('aria-hidden', 'true');
@@ -42,10 +56,13 @@
   function drawRail() {
     frame = 0;
     const box = rail.getBoundingClientRect();
-    const end = box.top + lastJob.offsetTop + 12;
-    const length = Math.max(1, end - box.top - 10);
-    const progress = Math.max(0, Math.min(1, (innerHeight * .7 - box.top - 10) / length));
-    rail.style.setProperty('--end', (box.bottom - end) + 'px');
+    const center = job => job.offsetTop + job.querySelector('summary').offsetHeight / 2;
+    const start = center(rail.firstElementChild);
+    const end = center(lastJob);
+    const length = Math.max(1, end - start);
+    const progress = Math.max(0, Math.min(1, (innerHeight * .65 - box.top - start) / length));
+    rail.style.setProperty('--start', start + 'px');
+    rail.style.setProperty('--end', (box.height - end) + 'px');
     rail.style.setProperty('--draw', enabled ? progress : 1);
     beacon.hidden = !enabled || progress <= .015 || progress >= .985;
     beacon.style.transform = 'translateY(' + progress * length + 'px)';
@@ -55,6 +72,13 @@
   }
   motionSettings();
   new ResizeObserver(requestRail).observe(rail);
+  const nodeSizes = new ResizeObserver(changes => {
+    for (const {target} of changes) {
+      target.closest('article').style.setProperty('--node', target.offsetHeight / 2 + 'px');
+    }
+    requestRail();
+  });
+  entries.forEach(job => nodeSizes.observe(job.querySelector('summary')));
   window.addEventListener('scroll', () => {
     if (railVisible && enabled) requestRail();
   }, {passive:true});
@@ -108,7 +132,7 @@
   });
 
   // Read the clock in the developer's time zone regardless of viewer location.
-  const clock = document.querySelector('.local-time time');
+  const clocks = document.querySelectorAll('.local-time time, .studio-info time');
   const saigonTime = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Ho_Chi_Minh', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
   });
@@ -116,7 +140,8 @@
   function refreshTime() {
     clearTimeout(nextMinute);
     if (document.hidden) return;
-    clock.dateTime = clock.textContent = saigonTime.format(new Date());
+    const local = saigonTime.format(new Date());
+    clocks.forEach(clock => { clock.dateTime = clock.textContent = local; });
     nextMinute = setTimeout(refreshTime, 60020 - Date.now() % 60000);
   }
   refreshTime();

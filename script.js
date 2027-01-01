@@ -130,12 +130,14 @@ function showSlide(index) {
   [...strip.children].forEach((button, i) => button.setAttribute('aria-pressed', i === slide));
   find('#count').textContent = (slide + 1) + ' / ' + images.length;
 }
-all('.preview, .inspect').forEach(button => button.addEventListener('click', event => {
-  const card = button.closest('.card');
+all('.preview, .inspect, .skill-demo').forEach(button => button.addEventListener('click', event => {
+  const card = button.dataset.project
+    ? document.getElementById(button.dataset.project).closest('.card')
+    : button.closest('.card');
   const heading = card.querySelector('h3');
   project = heading.id;
   find('#gallery-title').textContent = heading.textContent;
-  // Both the handheld and the project cards open this same localized preview.
+  // The handheld, skills and project cards share one localized gallery.
   find('#gallery-facts .stage span').textContent = card.querySelector('.in-progress').textContent;
   for (const field of ['maker', 'ai']) {
     find('#gallery-facts .' + field + ' span').textContent = card.querySelector('.' + field + ' span').textContent;
